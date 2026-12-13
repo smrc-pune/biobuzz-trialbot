@@ -15,7 +15,7 @@ import org.firstinspires.ftc.teamcode.biobuzz.mechanisms.Launcher;
 /**
  * STUDENTS: you will change this file.
  *
- * LauncherTest.java  -  test the FLYWHEEL by itself, and tune its speed.        ROLE: OpMode (test)
+ * LauncherTest.java  -  "Test: Flywheel Speed": BOTH flywheels, without the lift; tune their speed control.   ROLE: OpMode (test)
  *
  * CONTROLS (gamepad 1):   A = spin up to LAUNCH_RPM    Y = idle speed    B = stop
  * Change LAUNCH_RPM, IDLE_RPM, TICKS_PER_REV or the PIDF in the Dashboard while it spins:
@@ -25,9 +25,9 @@ import org.firstinspires.ftc.teamcode.biobuzz.mechanisms.Launcher;
  *   Slow to reach it, or sags after each ball -> raise LauncherConfig.SPEED_F, then SPEED_P.
  *   Overshoots and wobbles -> lower SPEED_P.
  *   RPM reads about double or half of what it should -> TICKS_PER_REV is wrong.
- * To tune LAUNCH_RPM itself, use "Test: Launch" (it feeds real balls) from our launch spot.
+ * To tune LAUNCH_RPM itself, use "Test: Launch Sequence" (it feeds real balls) from our launch spot.
  */
-@TeleOp(name = "TrialBot Test: Launcher", group = "Tests")
+@TeleOp(name = "TrialBot Test: Flywheel Speed", group = "Tests")
 public class LauncherTest extends OpMode {
 
     private Telemetry t;

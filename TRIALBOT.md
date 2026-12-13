@@ -26,6 +26,7 @@ brought across from BioBuzz (see "Bringing in BioBuzz changes" below).
 | Pedro drive tuning | `pedro/Constants.java` | The TrialBot's numbers from the old code (pod offsets −124 / −56 mm, strafe pod reversed, Foresight numbers); `powerThreshold` set to Pedro's default 0.01 (the old code had 0.3), tuned before the 2026-12-07 tuner fixes. **TODO(TrialBot):** check with the Tests, re-run the Pinpoint offsets step |
 | Mechanism numbers (speeds, times, positions) | `biobuzz/configurations/*Config.java` | `FeederConfig`: the lift positions from the old code (down 0.0, up 0.5). `LauncherConfig`: `LAUNCH_RPM` 4500, the top of the old code's speed range (it had no fixed launch speed), `MIN_FEED_RPM` 4400. **TODO(TrialBot):** tune the launch speed from the launch spot; the PIDF numbers and the launch timing are still the BioBuzz robot's |
 | Mechanisms | `biobuzz/mechanisms/` | The TrialBot's: `Intake` is one roller motor (no side wheels); `Feeder` is the **lift** (two servos: up pushes the balls into the flywheels, down holds them); `Launcher` drives **two** flywheel motors at the same speed. The launch sequence (`LaunchStateMachine`) is BioBuzz's, unchanged |
+| Tests | `testing/PartsTest.java`, `LauncherTest.java`, `LaunchTest.java` (and the guides that name them) | **Test: Parts** moves the two flywheels, and the two lift servos, as one pair each, always together, with their `_REVERSED` values (`HardwareNames.MOVE_TOGETHER`): one side alone could twist the lift. **Test: Launcher** is renamed **Test: Flywheel Speed**, **Test: Launch** is renamed **Test: Launch Sequence** (file and class names unchanged). Test: Launch Sequence says why the lift is down, and how fast each flywheel got when a launch never raised it. These are changes to BioBuzz files: expect merge conflicts there |
 | Front page, this file | `.github/README.md`, `TRIALBOT.md` | TrialBot's own |
 
 Everything else is the same as BioBuzz and should stay that way. The guides in
@@ -92,8 +93,8 @@ the other robot's code.
    `powerThreshold` is Pedro's default 0.01 (the old code's 0.3 was tuned with), so
    check the paths drive as well as before.
 3. **Mechanisms:** written for the TrialBot's hardware. Check each one on the robot:
-   **Test: Intake**, **Test: Feeder** (the lift positions), **Test: Launcher** (both
-   flywheels reach the speed), then **Test: Launch**. Watch that the lift going down and up
+   **Test: Intake**, **Test: Feeder** (the lift positions), **Test: Flywheel Speed** (both
+   flywheels reach the speed), then **Test: Launch Sequence**. Watch that the lift going down and up
    between balls works (`LaunchStateMachine`); then tune `LauncherConfig`.
 4. Carry on with `docs/NEW_ROBOT_CHECKLIST.md` to match-ready.
 
@@ -108,6 +109,7 @@ Each row says which BioBuzz version it is built on.
 | Tag | Date | Built on | What changed |
 | --- | --- | --- | --- |
 | `trialbot-v0.1` | 2026-12-13 | BioBuzz `v0.3.5` | First TrialBot version. Every OpMode name starts with "TrialBot". `HardwareNames` from the TrialBot's configuration `DemoBotConfig`, directions from the old code. Mechanisms for its hardware: a roller intake, the lift as the feeder (two servos), two flywheels. Pedro numbers from the old code, `powerThreshold` 0.01. Not run on the robot yet |
+| `trialbot-v0.2` | 2026-12-13 | BioBuzz `v0.3.5` | `LauncherConfig`: `LAUNCH_RPM` 4500 and `MIN_FEED_RPM` 4400 (4500 is the top of the old code's speed range, not a tuned speed); its comments now describe the two flywheels; PIDF and timing still BioBuzz's. Left/right names: the side always comes last (`flywheelLeft`, `MOTOR_LAUNCHER_LEFT`, `liftLeft`, `FeederConfig.UP_POSITION_LEFT`, log `launcher_rpm_left`, ...). Test: Parts moves the flywheels and the lift servos as pairs. Test: Launcher is now **Test: Flywheel Speed**, Test: Launch is now **Test: Launch Sequence**, which says why the lift stays down. Not fully run on the robot yet |
 
 ## When one robot is dropped
 

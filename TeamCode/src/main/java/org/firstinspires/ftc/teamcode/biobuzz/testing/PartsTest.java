@@ -27,6 +27,13 @@ import org.firstinspires.ftc.teamcode.biobuzz.helpers.MatchLogger;
  * hardwareMap.tryGet(...), so a missing device is listed instead of stopping the OpMode.
  * Nothing moves until you push a stick, and only the device you picked moves.
  *
+ * PAIRS (TrialBot): the two flywheel motors are ONE entry, and so are the two lift servos
+ * (HardwareNames.MOVE_TOGETHER). They always move together, because moving one side alone
+ * can twist the lift or make one flywheel drag the other. A pair uses the _REVERSED values
+ * in HardwareNames, so both sides should turn the same way. If they fight (one flywheel
+ * the wrong way, or the lift twists), let go at once and flip ONE side's _REVERSED value.
+ * If one device of a pair is MISSING, both are listed on their own instead.
+ *
  * CONTROLS (gamepad 1):
  *   D-pad up / down   pick the device (the one that was moving stops)
  *   Left stick Y      MOTOR or CONTINUOUS SERVO: power, up to ControlsConfig.PARTS_TEST_MAX_POWER
@@ -37,12 +44,15 @@ import org.firstinspires.ftc.teamcode.biobuzz.helpers.MatchLogger;
  * motor (the TrialBot has none). A plain servo moves to a position: the two lift servos.
  *
  * WHAT TO WATCH: push the left stick UP. A motor or continuous servo should turn the way
- * that moves the mechanism "forward": the intake roller pulls balls IN, both launcher
- * motors throw OUT. A lift servo should go UP as its position goes up. If it turns the
- * other way while its REVERSED value in HardwareNames is false, set it to true (and the
- * other way round). This test does not use those values: it shows how each device turns
- * as wired. A motor's encoder count should go UP. "MISSING" means the
- * name in HardwareNames does not match the Robot Controller configuration.
+ * that moves the mechanism "forward": the intake roller pulls balls IN, the flywheels
+ * throw OUT. The lift should go UP as its position goes up.
+ * A SINGLE device ignores its REVERSED value: it shows how it turns as wired. If it turns
+ * the other way while its REVERSED value in HardwareNames is false, set it to true (and the
+ * other way round). A PAIR uses its REVERSED values (see PAIRS above): if the pair turns
+ * the wrong way, flip BOTH sides' values. A motor's encoder count should go UP (for a
+ * pair, both counts). A flywheel encoder that stays at 0 is not plugged in: the launch
+ * can never get up to speed. "MISSING" means the name in HardwareNames does not match
+ * the Robot Controller configuration.
  */
 @TeleOp(name = "TrialBot Test: Parts", group = "Tests")
 public class PartsTest extends OpMode {
@@ -57,6 +67,10 @@ public class PartsTest extends OpMode {
     private final Servo[] servos = new Servo[names.length];
     private final CRServo[] spinners = new CRServo[names.length];   // continuous servos
     private final boolean[] found = new boolean[names.length];
+    // A pair (HardwareNames.MOVE_TOGETHER): the first device's slot is the entry, its
+    // partner is the second device's slot, and the second slot is hidden from the list.
+    private final int[] partner = new int[names.length];      // -1 = not in a pair
+    private final boolean[] hidden = new boolean[names.length];
     private int selected = 0;
 
     @Override
@@ -69,8 +83,60 @@ public class PartsTest extends OpMode {
             servos[i] = hardwareMap.tryGet(Servo.class, names[i]);
             spinners[i] = hardwareMap.tryGet(CRServo.class, names[i]);
             found[i] = hardwareMap.tryGet(HardwareDevice.class, names[i]) != null;
+            partner[i] = -1;
             // Nothing moves here: we only found the devices (rule G304.H).
         }
+        for (String[] pair : HardwareNames.MOVE_TOGETHER) {
+            makePair(indexOf(pair[0]), indexOf(pair[1]));
+        }
+    }
+
+    /** Join two slots into one entry, if both are motors or both are servos. */
+    private void makePair(int first, int second) {
+        if (first < 0 || second < 0) {
+            return;
+        }
+        boolean bothMotors = motors[first] != null && motors[second] != null;
+        boolean bothServos = servos[first] != null && servos[second] != null;
+        if (!bothMotors && !bothServos) {
+            return;   // one is missing: list them on their own
+        }
+        partner[first] = second;
+        hidden[second] = true;
+        // A pair turns the way the code turns it: with the _REVERSED values. (A setting, not a movement.)
+        if (bothMotors) {
+            motors[first].setDirection(HardwareNames.direction(HardwareNames.isReversed(names[first])));
+            motors[second].setDirection(HardwareNames.direction(HardwareNames.isReversed(names[second])));
+        } else {
+            servos[first].setDirection(servoDirection(HardwareNames.isReversed(names[first])));
+            servos[second].setDirection(servoDirection(HardwareNames.isReversed(names[second])));
+        }
+    }
+
+    private Servo.Direction servoDirection(boolean reversed) {
+        if (reversed) {
+            return Servo.Direction.REVERSE;
+        } else {
+            return Servo.Direction.FORWARD;
+        }
+    }
+
+    private int indexOf(String name) {
+        for (int i = 0; i < names.length; i++) {
+            if (names[i].equals(name)) {
+                return i;
+            }
+        }
+        return -1;
+    }
+
+    /** The next entry up or down the list, skipping the hidden second half of each pair. */
+    private int step(int from, int direction) {
+        int i = from;
+        do {
+            i = (i + direction + names.length) % names.length;
+        } while (hidden[i]);
+        return i;
     }
 
     @Override
@@ -93,18 +159,23 @@ public class PartsTest extends OpMode {
         if (next || previous) {
             stopSelected();
             if (next) {
-                selected = (selected + 1) % names.length;
+                selected = step(selected, 1);
             } else {
-                selected = (selected - 1 + names.length) % names.length;
+                selected = step(selected, -1);
             }
-            MatchLogger.event("PARTS", "selected " + names[selected]);
+            MatchLogger.event("PARTS", "selected " + entryName(selected));
         }
 
         DcMotorEx motor = motors[selected];
         Servo servo = servos[selected];
         CRServo spinner = spinners[selected];
+        int other = partner[selected];
         if (motor != null) {
-            motor.setPower(pad.getLeftStickY() * ControlsConfig.PARTS_TEST_MAX_POWER);
+            double power = pad.getLeftStickY() * ControlsConfig.PARTS_TEST_MAX_POWER;
+            motor.setPower(power);
+            if (other >= 0) {
+                motors[other].setPower(power);   // a pair: both sides get the same power
+            }
         }
         if (spinner != null) {
             spinner.setPower(pad.getLeftStickY() * ControlsConfig.PARTS_TEST_MAX_POWER);
@@ -114,7 +185,11 @@ public class PartsTest extends OpMode {
             if (servoMiddle) {
                 position = 0.5;
             }
-            servo.setPosition(Math.max(0, Math.min(1, position)));
+            position = Math.max(0, Math.min(1, position));
+            servo.setPosition(position);
+            if (other >= 0) {
+                servos[other].setPosition(position);   // a pair: both sides go to the same position
+            }
         }
 
         showSelected();
@@ -133,15 +208,29 @@ public class PartsTest extends OpMode {
         if (motors[selected] != null) {
             motors[selected].setPower(0);
         }
+        if (partner[selected] >= 0 && motors[partner[selected]] != null) {
+            motors[partner[selected]].setPower(0);
+        }
         if (spinners[selected] != null) {
             spinners[selected].setPower(0);
         }
     }
 
     private void showSelected() {
-        t.addData("SELECTED", names[selected]);
+        t.addData("SELECTED", entryName(selected));
         DcMotorEx motor = motors[selected];
-        if (motor != null) {
+        int other = partner[selected];
+        if (motor != null && other >= 0) {
+            showMotor(names[selected], motor);
+            showMotor(names[other], motors[other]);
+            t.addLine("Left stick Y = power, BOTH motors. Both encoders should count UP.");
+            t.addLine("Fighting each other? Let go, flip ONE side's _REVERSED in HardwareNames.");
+        } else if (servos[selected] != null && other >= 0) {
+            t.addData("Servo positions", String.format("%s %.3f, %s %.3f",
+                    names[selected], servos[selected].getPosition(), names[other], servos[other].getPosition()));
+            t.addLine("Right stick Y = move BOTH slowly, X = middle (0.5)");
+            t.addLine("Lift twists? Let go, flip ONE side's _REVERSED in HardwareNames.");
+        } else if (motor != null) {
             String direction = "forward";
             if (motor.getDirection() == DcMotor.Direction.REVERSE) {
                 direction = "REVERSED";
@@ -173,6 +262,9 @@ public class PartsTest extends OpMode {
     private void showDeviceList() {
         t.addLine("--- D-pad up/down picks a device ---");
         for (int i = 0; i < names.length; i++) {
+            if (hidden[i]) {
+                continue;   // shown with its partner
+            }
             String kind = "MISSING";
             if (HardwareNames.isSwitchedOff(names[i])) {
                 kind = "switched off";
@@ -189,7 +281,28 @@ public class PartsTest extends OpMode {
             if (i == selected) {
                 marker = ">> ";
             }
-            t.addLine(marker + names[i] + "  (" + kind + ")");
+            if (partner[i] >= 0) {
+                kind = "2 " + kind + "s, together";
+            }
+            t.addLine(marker + entryName(i) + "  (" + kind + ")");
         }
+    }
+
+    /** "LShooter + RShooter" for a pair, the device's name otherwise. */
+    private String entryName(int i) {
+        if (partner[i] >= 0) {
+            return names[i] + " + " + names[partner[i]];
+        }
+        return names[i];
+    }
+
+    private void showMotor(String name, DcMotorEx motor) {
+        String direction = "forward";
+        if (motor.getDirection() == DcMotor.Direction.REVERSE) {
+            direction = "REVERSED";
+        }
+        t.addData(name, String.format("power %.2f (%s), %d ticks, %.0f ticks/s, %.2f A",
+                motor.getPower(), direction, motor.getCurrentPosition(), motor.getVelocity(),
+                motor.getCurrent(CurrentUnit.AMPS)));
     }
 }

@@ -21,7 +21,7 @@ import org.firstinspires.ftc.teamcode.biobuzz.mechanisms.Feeder;
  * SERVO_LIFT_LEFT_REVERSED or SERVO_LIFT_RIGHT_REVERSED in HardwareNames. Try the
  * FeederConfig positions live in the Dashboard (start with small changes: a servo pushed
  * into a hard stop gets hot), then type good values into FeederConfig.java.
- * The flywheels are NOT running here: to watch balls fly, use "Test: Launch".
+ * The flywheels are NOT running here: to watch balls fly, use "Test: Launch Sequence".
  */
 @TeleOp(name = "TrialBot Test: Feeder", group = "Tests")
 public class FeederTest extends OpMode {

@@ -13,7 +13,7 @@ import com.acmerobotics.dashboard.config.Config;
  * launch from. From other spots the balls land short or long. One speed serves both POLLEN
  * and NECTAR, because the robot does not know which ball is next.
  * A speed that changes with the distance to the CELL is a future improvement (docs/LLD.md, section 14).
- * TODO(TrialBot): tune LAUNCH_RPM with "Test: Launch" from the launch spot.
+ * TODO(TrialBot): tune LAUNCH_RPM with "Test: Launch Sequence" from the launch spot.
  *
  * THE TRIALBOT HAS TWO FLYWHEELS ("LShooter" and "RShooter"). Both get the same speed and the
  * same PIDF numbers below, and "RPM" is the average of the two (mechanisms/Launcher.java).

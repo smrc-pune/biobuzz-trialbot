@@ -59,17 +59,24 @@ Open `configurations/HardwareNames.java`. It is the wiring sheet.
 ## Step 4 – Every motor and servo, one at a time (on blocks)
 
 Run **Test: Parts** (group "Tests"). D-pad up/down picks a device; only that one moves.
+On the TrialBot, the two flywheels (`LShooter + RShooter`) and the two lift servos
+(`LeftLiftServo + RightLiftServo`) are one entry each and always move together
+(`HardwareNames.MOVE_TOGETHER`): one side alone could twist the lift.
 
 - [ ] Nothing says **MISSING**. If something does, the name in step 1 and step 2 differ.
 - [ ] Each motor: push the left stick UP gently. It turns the "forward" way (wheels forward,
       intake pulls in, launcher shoots out), and its encoder count goes UP. If not, flip its
       `..._REVERSED` value in `HardwareNames` (true ↔ false), deploy, check again.
+- [ ] The flywheel pair: both throw OUT and BOTH encoder counts go UP. A count that stays at 0
+      is an unplugged encoder cable: the launch could never reach its speed. If the two fight,
+      flip ONE side's `..._REVERSED`; if both go the wrong way, flip both.
 - [ ] Each **continuous servo** (listed as "continuous servo"): push the left stick UP gently.
       (The TrialBot has none: its two lift servos are plain servos.) If one turns the wrong way,
       flip its `..._REVERSED` value. A servo listed as plain "servo" that spins nonstop is
       configured wrong: make it a Continuous Rotation Servo (step 2).
 - [ ] Each plain servo: move it SLOWLY with the right stick. Write down the positions where it is
-      safe; do not push it into a hard stop.
+      safe; do not push it into a hard stop. The lift pair: if it twists, let go at once and
+      flip ONE side's `..._REVERSED`.
 
 **Done when:** every device moves the right way and none is missing.
 
@@ -130,8 +137,8 @@ file and commit them** (`TUNING.md`, "Mechanism tuning").
 - [ ] **Test: Intake**: `IntakeConfig.COLLECT_POWER`, `REVERSE_POWER`.
 - [ ] **Test: Feeder**: `FeederConfig` lift positions (hold A: the lift goes UP and pushes the
       balls into the flywheels; let go: DOWN). No servo may push into a hard stop.
-- [ ] **Test: Launcher**: `LauncherConfig.SPEED_F`, then `SPEED_P`; check `TICKS_PER_REV`.
-- [ ] **Test: Launch** (needs step 6), robot on our launch spot facing the CELL:
+- [ ] **Test: Flywheel Speed**: `LauncherConfig.SPEED_F`, then `SPEED_P`; check `TICKS_PER_REV`.
+- [ ] **Test: Launch Sequence** (needs step 6), robot on our launch spot facing the CELL:
       `LauncherConfig.LAUNCH_RPM` (and `MIN_FEED_RPM`, about 100 below it), then `FEED_TOTAL_MS`.
 - [ ] A new mechanism that is not in the code yet? Follow `HOW_TO_ADD_A_MECHANISM.md`.
 

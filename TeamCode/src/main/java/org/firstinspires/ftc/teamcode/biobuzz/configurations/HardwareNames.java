@@ -137,6 +137,31 @@ public class HardwareNames {
             MOTOR_DRIVE_RIGHT_BACK,
     };
 
+    // Pairs that Test: Parts moves TOGETHER, as one entry. Moving one side alone can twist
+    // the lift, or make one flywheel drag the other. A pair uses the _REVERSED values above,
+    // so both sides turn the same way: if they fight, flip one side's _REVERSED value.
+    public static final String[][] MOVE_TOGETHER = {
+            {MOTOR_LAUNCHER_LEFT, MOTOR_LAUNCHER_RIGHT},
+            {SERVO_LIFT_LEFT, SERVO_LIFT_RIGHT},
+    };
+
+    /** The _REVERSED value of a device in MOVE_TOGETHER (false for any other name). */
+    public static boolean isReversed(String name) {
+        if (name.equals(MOTOR_LAUNCHER_LEFT)) {
+            return MOTOR_LAUNCHER_LEFT_REVERSED;
+        }
+        if (name.equals(MOTOR_LAUNCHER_RIGHT)) {
+            return MOTOR_LAUNCHER_RIGHT_REVERSED;
+        }
+        if (name.equals(SERVO_LIFT_LEFT)) {
+            return SERVO_LIFT_LEFT_REVERSED;
+        }
+        if (name.equals(SERVO_LIFT_RIGHT)) {
+            return SERVO_LIFT_RIGHT_REVERSED;
+        }
+        return false;
+    }
+
     /** A _REVERSED flag as a motor direction (pedro/Constants.java uses it for the drive motors). */
     public static DcMotorSimple.Direction direction(boolean reversed) {
         if (reversed) {

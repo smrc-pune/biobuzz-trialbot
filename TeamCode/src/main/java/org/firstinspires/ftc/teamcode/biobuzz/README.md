@@ -149,13 +149,13 @@ teamcode/
       BioBuzzAuto.java        the match Autonomous (S3): a list of steps
     testing/
       DriveTest.java          "Test: Drive" – drive only, to check the drivetrain
-      PartsTest.java          "Test: Parts" – move one motor or servo (also continuous) at a time
+      PartsTest.java          "Test: Parts" – move one motor or servo (also continuous) at a time; the 2 flywheels and the 2 lift servos move as pairs
       RobotCheck.java         "Robot Check" – the one-minute check before every match
       LogViewer.java          "Log Viewer" – summaries of the last 10 match logs
-      IntakeTest.java, FeederTest.java, LauncherTest.java   one mechanism each
+      IntakeTest.java, FeederTest.java, LauncherTest.java   one mechanism each ("Test: Flywheel Speed" is LauncherTest)
       HiveCameraTest.java     "Test: HIVE Camera" – the webcam: CELL tags, where the robot is
       ObjectCameraTest.java   "Test: Object Camera" – the HuskyLens: NECTAR and POLLEN colours
-      LaunchTest.java         "Test: Launch" – the launch state machine with real balls
+      LaunchTest.java         "Test: Launch Sequence" – the launch state machine with real balls
     fieldchecks/            "Field Check 01" ... "Field Check 13": is our tuning still good on THIS field?
     template/               files to COPY when you add something new
       TemplateSubsystem.java      a subsystem that owns one mechanism and one state machine
@@ -521,7 +521,7 @@ compare with our **home baseline** in `FieldCheckConfig`, so record one at home 
 **Before every match**, run **Robot Check** (group "Tests"): battery, Pinpoint, a 10 s
 still-test of the gyro, each drive wheel, and the match log. It ends with
 **READY FOR MATCH** only if every step passes. **Test: Parts** moves one motor or servo
-at a time, to check a cable or a direction. **Log Viewer** shows the last 10 runs: how
+at a time (the two flywheels, and the two lift servos, as pairs), to check a cable or a direction. **Log Viewer** shows the last 10 runs: how
 long each ran, its ALERTs, the worst loop time, the lowest battery, and whether it ended
 cleanly.
 

@@ -105,6 +105,14 @@ public class Launcher extends Mechanism {
         return targetRpm;
     }
 
+    public double getRpmLeft() {
+        return rpmLeft;
+    }
+
+    public double getRpmRight() {
+        return rpmRight;
+    }
+
     /** Look up the speed we were asked for in LauncherConfig, and send it. */
     private void applySpeed() {
         if (launchSpeedWanted) {

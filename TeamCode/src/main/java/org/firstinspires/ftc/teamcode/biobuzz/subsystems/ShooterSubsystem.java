@@ -89,6 +89,19 @@ public class ShooterSubsystem extends Subsystem {
         return launcher.getTargetRpm();
     }
 
+    public double getRpmLeft() {
+        return launcher.getRpmLeft();
+    }
+
+    public double getRpmRight() {
+        return launcher.getRpmRight();
+    }
+
+    /** True while the lift is UP, pushing balls into the flywheels. */
+    public boolean isFeeding() {
+        return feeder.isFeeding();
+    }
+
     /** The heading that points the launcher at the upward CELL from where we are (aim button). */
     public double getAimHeadingDeg() {
         return FieldPaths.aimHeadingDeg(drive.getPose(), MatchInfo.isRed());
