@@ -36,7 +36,7 @@ example climbing) gets a new subsystem: see Part 3.
    `public void openGate() { gate.open(); }`. If a state machine also uses the gate, cancel
    it first in that method (`launchStateMachine.cancel();`).
 7. **A test.** Copy `template/TemplateMechanismTest.java` to `testing/GateTest.java`; change
-   `@TeleOp(name = "Test: Gate", ...)`, **delete the `@Disabled` line**, build `new Gate(hardwareMap)`.
+   `@TeleOp(name = "TrialBot Test: Gate", ...)`, **delete the `@Disabled` line**, build `new Gate(hardwareMap)`.
 8. **Buttons.** In `teleop/BioBuzzTeleOp.java` `handleOperator()`: read the button once into a
    `boolean`, then call the menu method: `if (openGate) robot.shooter.openGate();`.
    Update the three cheat sheets (`CONTROLS.md`).

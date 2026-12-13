@@ -21,7 +21,7 @@ import org.firstinspires.ftc.teamcode.biobuzz.mechanisms.Intake;
  * wheel does, flip SERVO_INTAKE_LEFT_REVERSED or SERVO_INTAKE_RIGHT_REVERSED.
  * Powers are in IntakeConfig (change them live in the Dashboard).
  */
-@TeleOp(name = "Test: Intake", group = "Tests")
+@TeleOp(name = "TrialBot Test: Intake", group = "Tests")
 public class IntakeTest extends OpMode {
 
     private Telemetry t;

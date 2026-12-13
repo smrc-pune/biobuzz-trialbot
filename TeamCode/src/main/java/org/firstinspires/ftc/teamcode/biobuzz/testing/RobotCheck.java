@@ -34,7 +34,7 @@ import org.firstinspires.ftc.teamcode.biobuzz.helpers.StateTimer;
  * Every limit is in HealthConfig (CHECK_...). Things code cannot see (cables seated,
  * battery strapped down) are on the paper checklist in docs/MATCH_DAY.md.
  */
-@TeleOp(name = "Robot Check", group = "Tests")
+@TeleOp(name = "TrialBot Robot Check", group = "Tests")
 public class RobotCheck extends OpMode {
 
     private enum Step {

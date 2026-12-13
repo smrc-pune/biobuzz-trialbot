@@ -27,7 +27,7 @@ import org.firstinspires.ftc.teamcode.biobuzz.helpers.GamepadInput;
  */
 // Hidden from the Driver Station for now (2026-12-08). To bring it back, delete @Disabled.
 @Disabled
-@TeleOp(name = "Field Check 04: Push", group = "Field Checks")
+@TeleOp(name = "TrialBot Field Check 04: Push", group = "Field Checks")
 public class FieldCheck04_Push extends OpMode {
 
     private enum Phase {

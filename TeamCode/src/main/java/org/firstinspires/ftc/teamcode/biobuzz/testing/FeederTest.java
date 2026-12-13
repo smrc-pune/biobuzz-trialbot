@@ -22,7 +22,7 @@ import org.firstinspires.ftc.teamcode.biobuzz.mechanisms.Feeder;
  * live in the Dashboard, then type good values into FeederConfig.java.
  * The flywheel is NOT running here: to watch balls fly, use "Test: Launch".
  */
-@TeleOp(name = "Test: Feeder", group = "Tests")
+@TeleOp(name = "TrialBot Test: Feeder", group = "Tests")
 public class FeederTest extends OpMode {
 
     private Telemetry t;

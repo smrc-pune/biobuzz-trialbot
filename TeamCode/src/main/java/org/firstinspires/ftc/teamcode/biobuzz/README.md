@@ -2,7 +2,8 @@
 
 > **This is the TrialBot repository.** It runs the BioBuzz code on our TrialBot. What is
 > different here, and how BioBuzz changes come in: [`TRIALBOT.md`](../../../../../../../../../TRIALBOT.md)
-> at the top of the repository. The match OpModes are **TrialBot TeleOp** and **TrialBot Auto**.
+> at the top of the repository. Every OpMode name starts with **TrialBot** (TrialBot TeleOp,
+> TrialBot Test: Parts, ...); the guides give the test names without it.
 
 This guide explains how the BioBuzz code is organised and how one loop of the robot
 flows through it. Read it before you open any Java file. You do not need to know Java

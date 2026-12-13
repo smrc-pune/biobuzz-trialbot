@@ -23,7 +23,7 @@ import org.firstinspires.ftc.teamcode.biobuzz.helpers.MatchLogger;
  */
 // Hidden from the Driver Station for now (2026-12-08). To bring it back, delete @Disabled.
 @Disabled
-@TeleOp(name = "Field Check 13: Summary", group = "Field Checks")
+@TeleOp(name = "TrialBot Field Check 13: Summary", group = "Field Checks")
 public class FieldCheck13_Summary extends OpMode {
 
     private Telemetry t;

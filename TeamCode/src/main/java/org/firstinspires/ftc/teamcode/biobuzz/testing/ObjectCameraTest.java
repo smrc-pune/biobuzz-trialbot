@@ -21,7 +21,7 @@ import org.firstinspires.ftc.teamcode.biobuzz.mechanisms.ObjectCamera;
  * Switched off in HardwareNames (USE_OBJECT_HUSKYLENS)? It shows "OFF".
  * The webcam has its own test: "Test: HIVE Camera".
  */
-@TeleOp(name = "Test: Object Camera", group = "Tests")
+@TeleOp(name = "TrialBot Test: Object Camera", group = "Tests")
 public class ObjectCameraTest extends OpMode {
 
     private Telemetry t;

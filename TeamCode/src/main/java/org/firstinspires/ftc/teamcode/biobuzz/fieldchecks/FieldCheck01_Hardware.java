@@ -32,7 +32,7 @@ import org.firstinspires.ftc.teamcode.biobuzz.helpers.StateTimer;
  */
 // Hidden from the Driver Station for now (2026-12-08). To bring it back, delete @Disabled.
 @Disabled
-@TeleOp(name = "Field Check 01: Hardware", group = "Field Checks")
+@TeleOp(name = "TrialBot Field Check 01: Hardware", group = "Field Checks")
 public class FieldCheck01_Hardware extends OpMode {
 
     private static final double WAIT_S = 2;   // give the Pinpoint time to report READY

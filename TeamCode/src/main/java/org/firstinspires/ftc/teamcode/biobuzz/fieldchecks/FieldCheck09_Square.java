@@ -28,7 +28,7 @@ import org.firstinspires.ftc.teamcode.biobuzz.helpers.StateTimer;
  */
 // Hidden from the Driver Station for now (2026-12-08). To bring it back, delete @Disabled.
 @Disabled
-@TeleOp(name = "Field Check 09: Square", group = "Field Checks")
+@TeleOp(name = "TrialBot Field Check 09: Square", group = "Field Checks")
 public class FieldCheck09_Square extends OpMode {
 
     private enum Phase { READY, DRIVING, SETTLING, DONE }

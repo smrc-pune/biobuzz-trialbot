@@ -23,7 +23,7 @@ import org.firstinspires.ftc.teamcode.biobuzz.helpers.MatchLogger;
  * Show every question's answer on telemetry, so you can see what the mechanism thinks.
  */
 @Disabled
-@TeleOp(name = "Test: Template", group = "Tests")
+@TeleOp(name = "TrialBot Test: Template", group = "Tests")
 public class TemplateMechanismTest extends OpMode {
 
     private Telemetry t;

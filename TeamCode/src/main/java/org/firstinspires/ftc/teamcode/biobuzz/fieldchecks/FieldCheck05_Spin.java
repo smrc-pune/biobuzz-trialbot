@@ -24,7 +24,7 @@ import org.firstinspires.ftc.teamcode.biobuzz.helpers.GamepadInput;
  */
 // Hidden from the Driver Station for now (2026-12-08). To bring it back, delete @Disabled.
 @Disabled
-@TeleOp(name = "Field Check 05: Spin", group = "Field Checks")
+@TeleOp(name = "TrialBot Field Check 05: Spin", group = "Field Checks")
 public class FieldCheck05_Spin extends OpMode {
 
     private Telemetry t;

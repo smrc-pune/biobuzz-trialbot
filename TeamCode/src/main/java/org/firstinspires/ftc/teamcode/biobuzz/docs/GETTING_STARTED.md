@@ -36,8 +36,11 @@ On the Driver Station: the **TeleOp** list (or **Autonomous** list) → pick an 
 | Group | OpModes |
 | --- | --- |
 | TrialBot | TrialBot TeleOp, TrialBot Auto (the match OpModes) |
-| Tests | Test: Drive, Test: Parts, Test: Intake, Feeder, Launcher, Camera, Launch, Robot Check, Log Viewer |
-| Field Checks | Field Check 01 ... 13 |
+| Tests | TrialBot Test: Drive, Test: Parts, Test: Intake, Feeder, Launcher, Camera, Launch, TrialBot Robot Check, TrialBot Log Viewer |
+| Field Checks | TrialBot Field Check 01 ... 13 |
+
+In this repository **every OpMode name starts with `TrialBot`**. The guides give the name
+without it: "Test: Parts" in a guide is **TrialBot Test: Parts** on the Driver Station.
 
 First time on a new robot: follow **`NEW_ROBOT_CHECKLIST.md`**, step by step. It starts with
 **Test: Parts** (each motor and servo) and **Robot Check**.

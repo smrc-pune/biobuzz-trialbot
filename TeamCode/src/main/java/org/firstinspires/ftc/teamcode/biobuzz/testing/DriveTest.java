@@ -28,7 +28,7 @@ import org.firstinspires.ftc.teamcode.biobuzz.helpers.MatchInfo;
  * 90 degrees and push the stick away from you: the robot must still move away from you.
  * If strafe or turn is backwards, the fix is the sign flip in drive/Drive.driveWithSticks().
  */
-@TeleOp(name = "Test: Drive", group = "Tests")
+@TeleOp(name = "TrialBot Test: Drive", group = "Tests")
 public class DriveTest extends OpMode {
 
     private Telemetry t;

@@ -21,7 +21,7 @@ brought across from BioBuzz (see "Bringing in BioBuzz changes" below).
 
 | What | Where | Now |
 | --- | --- | --- |
-| The match OpModes | `teleop/BioBuzzTeleOp.java`, `auto/BioBuzzAuto.java` | Shown as **TrialBot TeleOp** and **TrialBot Auto**, group **TrialBot**, so the Driver Station shows which robot's code is installed. The file and class names stay the same |
+| OpMode names | every `@TeleOp` / `@Autonomous` in `biobuzz/` | **Every name starts with `TrialBot`**, so the Driver Station shows which robot's code is installed: TrialBot TeleOp and TrialBot Auto (group **TrialBot**), TrialBot Test: Parts, TrialBot Robot Check, TrialBot Field Check 01, ... The guides give the test names without the prefix. File and class names stay the same. A new OpMode gets the prefix too. Pedro's tuning OpModes are the Quickstart's and keep their names |
 | Device names, hubs, ports, directions | `biobuzz/configurations/HardwareNames.java` | **TODO(TrialBot):** still the BioBuzz robot's |
 | Pedro drive tuning | `pedro/Constants.java` | **TODO(TrialBot):** still the BioBuzz robot's numbers |
 | Mechanism numbers (speeds, times) | `biobuzz/configurations/*Config.java` | **TODO(TrialBot):** still the BioBuzz robot's |
@@ -76,14 +76,14 @@ the other robot's code.
 
 - The two Control Hubs have different Wi-Fi names, and each robot is labelled.
 - Before **Run**, check that the Android Studio window title says `biobuzz-trialbot`.
-- After deploying, the Driver Station must list **TrialBot TeleOp**. If it lists
-  BioBuzz TeleOp, the BioBuzz code is on this robot.
+- After deploying, every OpMode on the Driver Station must start with **TrialBot**. If it
+  lists BioBuzz TeleOp or a test without the prefix, the BioBuzz code is on this robot.
 
 ## Next steps
 
 1. **Device names:** put the TrialBot's Driver Station names, hubs, ports and directions
-   into `HardwareNames.java` (`docs/NEW_ROBOT_CHECKLIST.md`, steps 1–3). Run **Robot Check**
-   and **Test: Parts** with the wheels off the floor.
+   into `HardwareNames.java` (`docs/NEW_ROBOT_CHECKLIST.md`, steps 1–3). Run **TrialBot Robot
+   Check** and **TrialBot Test: Parts** with the wheels off the floor.
 2. **Drive tuning:** tune Pedro with our
    [Pedro tuning kit](https://github.com/smrc-pune/pedropathing/tree/main/pedro-tuning-kit)
    and `docs/TUNING.md`. The Quickstart tuners here are the fixed ones from BioBuzz `v0.3.5`:

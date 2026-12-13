@@ -21,7 +21,7 @@ import org.firstinspires.ftc.teamcode.biobuzz.helpers.LogSummary;
  *
  * CONTROLS (gamepad 1):  D-pad up / down = pick a run    A = read the files again
  */
-@TeleOp(name = "Log Viewer", group = "Tests")
+@TeleOp(name = "TrialBot Log Viewer", group = "Tests")
 public class LogViewer extends OpMode {
 
     private static final int RUNS_SHOWN = 10;

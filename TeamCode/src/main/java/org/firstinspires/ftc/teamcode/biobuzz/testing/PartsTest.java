@@ -44,7 +44,7 @@ import org.firstinspires.ftc.teamcode.biobuzz.helpers.MatchLogger;
  * as wired. A motor's encoder count should go UP. "MISSING" means the
  * name in HardwareNames does not match the Robot Controller configuration.
  */
-@TeleOp(name = "Test: Parts", group = "Tests")
+@TeleOp(name = "TrialBot Test: Parts", group = "Tests")
 public class PartsTest extends OpMode {
 
     private Telemetry t;

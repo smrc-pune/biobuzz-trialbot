@@ -25,7 +25,7 @@ import org.firstinspires.ftc.teamcode.biobuzz.mechanisms.HiveCamera;
  * Switched off in HardwareNames (USE_HIVE_WEBCAM)? It shows "OFF".
  * The HuskyLens has its own test: "Test: Object Camera".
  */
-@TeleOp(name = "Test: HIVE Camera", group = "Tests")
+@TeleOp(name = "TrialBot Test: HIVE Camera", group = "Tests")
 public class HiveCameraTest extends OpMode {
 
     private Telemetry t;

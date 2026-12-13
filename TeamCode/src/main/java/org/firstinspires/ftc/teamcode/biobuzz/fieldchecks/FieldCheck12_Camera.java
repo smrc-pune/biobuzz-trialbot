@@ -36,7 +36,7 @@ import org.firstinspires.ftc.teamcode.biobuzz.mechanisms.ObjectCamera;
  */
 // Hidden from the Driver Station for now (2026-12-08). To bring it back, delete @Disabled.
 @Disabled
-@TeleOp(name = "Field Check 12: Camera", group = "Field Checks")
+@TeleOp(name = "TrialBot Field Check 12: Camera", group = "Field Checks")
 public class FieldCheck12_Camera extends OpMode {
 
     private enum Step { HIVE_CAMERA, RED_NECTAR, BLUE_NECTAR, POLLEN, DONE }

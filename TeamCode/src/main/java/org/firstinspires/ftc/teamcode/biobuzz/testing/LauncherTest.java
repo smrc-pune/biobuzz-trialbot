@@ -27,7 +27,7 @@ import org.firstinspires.ftc.teamcode.biobuzz.mechanisms.Launcher;
  *   RPM reads about double or half of what it should -> TICKS_PER_REV is wrong.
  * To tune LAUNCH_RPM itself, use "Test: Launch" (it feeds real balls) from our launch spot.
  */
-@TeleOp(name = "Test: Launcher", group = "Tests")
+@TeleOp(name = "TrialBot Test: Launcher", group = "Tests")
 public class LauncherTest extends OpMode {
 
     private Telemetry t;
