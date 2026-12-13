@@ -23,7 +23,7 @@ brought across from BioBuzz (see "Bringing in BioBuzz changes" below).
 | --- | --- | --- |
 | OpMode names | every `@TeleOp` / `@Autonomous` in `biobuzz/` | **Every name starts with `TrialBot`**, so the Driver Station shows which robot's code is installed: TrialBot TeleOp and TrialBot Auto (group **TrialBot**), TrialBot Test: Parts, TrialBot Robot Check, TrialBot Field Check 01, ... The guides give the test names without the prefix. File and class names stay the same. A new OpMode gets the prefix too. Pedro's tuning OpModes are the Quickstart's and keep their names |
 | Device names, hubs, ports, directions | `biobuzz/configurations/HardwareNames.java` | The TrialBot's, from its configuration `DemoBotConfig` (2026-12-13): 4 drive motors, `IntakeMotor`, 2 shooter motors, 2 lift servos, Pinpoint, `Arducam` webcam, `HuskeyLens`. Directions from the old code: **TODO(TrialBot):** check with Test: Parts |
-| Pedro drive tuning | `pedro/Constants.java` | The TrialBot's numbers from the old code (pod offsets −124 / −56 mm, strafe pod reversed, Foresight numbers, `powerThreshold` 0.3), tuned before the 2026-12-07 tuner fixes. **TODO(TrialBot):** check with the Tests, re-run the Pinpoint offsets step |
+| Pedro drive tuning | `pedro/Constants.java` | The TrialBot's numbers from the old code (pod offsets −124 / −56 mm, strafe pod reversed, Foresight numbers); `powerThreshold` set to Pedro's default 0.01 (the old code had 0.3), tuned before the 2026-12-07 tuner fixes. **TODO(TrialBot):** check with the Tests, re-run the Pinpoint offsets step |
 | Mechanism numbers (speeds, times, positions) | `biobuzz/configurations/*Config.java` | `FeederConfig`: the lift positions from the old code (down 0.0, up 0.5). **TODO(TrialBot):** the launch speed and timing in `LauncherConfig` are still the BioBuzz robot's |
 | Mechanisms | `biobuzz/mechanisms/` | The TrialBot's: `Intake` is one roller motor (no side wheels); `Feeder` is the **lift** (two servos: up pushes the balls into the flywheels, down holds them); `Launcher` drives **two** flywheel motors at the same speed. The launch sequence (`LaunchStateMachine`) is BioBuzz's, unchanged |
 | Front page, this file | `.github/README.md`, `TRIALBOT.md` | TrialBot's own |
@@ -88,9 +88,9 @@ the other robot's code.
    Check them with the kit's Stage 5 Tests from our
    [Pedro tuning kit](https://github.com/smrc-pune/pedropathing/tree/main/pedro-tuning-kit)
    (and `docs/TUNING.md`). Re-run the Pinpoint offsets step: the tuners here are the fixed
-   ones from BioBuzz `v0.3.5`, which measure the pod offsets by spinning the robot. The old
-   code set `powerThreshold` to 0.3 (Pedro's default is 0.01): try the default if the robot
-   drives jerkily.
+   ones from BioBuzz `v0.3.5`, which measure the pod offsets by spinning the robot.
+   `powerThreshold` is Pedro's default 0.01 (the old code's 0.3 was tuned with), so
+   check the paths drive as well as before.
 3. **Mechanisms:** written for the TrialBot's hardware. Check each one on the robot:
    **Test: Intake**, **Test: Feeder** (the lift positions), **Test: Launcher** (both
    flywheels reach the speed), then **Test: Launch**. Watch that the lift going down and up

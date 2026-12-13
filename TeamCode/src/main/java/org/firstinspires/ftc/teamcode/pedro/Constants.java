@@ -40,9 +40,9 @@ public class Constants {
         c.frontRightDirection.set(HardwareNames.direction(HardwareNames.MOTOR_DRIVE_RIGHT_FRONT_REVERSED));
         c.backLeftDirection.set(HardwareNames.direction(HardwareNames.MOTOR_DRIVE_LEFT_BACK_REVERSED));
         c.backRightDirection.set(HardwareNames.direction(HardwareNames.MOTOR_DRIVE_RIGHT_BACK_REVERSED));
-        // From the old TrialBot code. A motor power is only re-sent when it changes by at least
-        // this much (Pedro's default is 0.01). TODO(TrialBot): 0.3 is coarse; try the default.
-        c.powerThreshold.set(0.3);
+        // A motor power is only re-sent when it changes by at least this much. Pedro's default,
+        // 0.01. (The old TrialBot code had 0.3, which made the power change in coarse steps.)
+        c.powerThreshold.set(0.01);
     });
     public static PinpointConfig localizerConfig = new PinpointConfig(c -> {
         c.name.set(HardwareNames.PINPOINT);
