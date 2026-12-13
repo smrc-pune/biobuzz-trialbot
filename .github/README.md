@@ -9,7 +9,7 @@ Android Studio and build: everything it needs is in here.
 > **Read [`TRIALBOT.md`](../TRIALBOT.md) first.** It says what is different from BioBuzz, which
 > files hold the TrialBot's own values, and how BioBuzz changes are brought in.
 
-> **Status: set-up, not run on the TrialBot yet.** The code is BioBuzz `v0.3.5`. The match
+> **Status: `trialbot-v0.1`, not run on the TrialBot yet.** Built on BioBuzz `v0.3.5`. The match
 > OpModes are **TrialBot TeleOp** and **TrialBot Auto**. `HardwareNames` has the TrialBot's device names
 > and directions, and the mechanisms match its hardware (a roller intake, the lift as the
 > feeder, two flywheels), not yet tried on the robot. The Pedro drive numbers are the TrialBot's

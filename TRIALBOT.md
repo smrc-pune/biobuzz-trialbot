@@ -100,6 +100,15 @@ the other robot's code.
 Until steps 1 and 2 are done, drive only with the wheels off the floor or with space
 around the robot: the directions and drive numbers have not been checked on it yet.
 
+## Releases
+
+TrialBot releases are tagged `trialbot-vX.Y`, so they never clash with BioBuzz's `vX.Y` tags.
+Each row says which BioBuzz version it is built on.
+
+| Tag | Date | Built on | What changed |
+| --- | --- | --- | --- |
+| `trialbot-v0.1` | 2026-12-13 | BioBuzz `v0.3.5` | First TrialBot version. Every OpMode name starts with "TrialBot". `HardwareNames` from the TrialBot's configuration `DemoBotConfig`, directions from the old code. Mechanisms for its hardware: a roller intake, the lift as the feeder (two servos), two flywheels. Pedro numbers from the old code, `powerThreshold` 0.01. Not run on the robot yet |
+
 ## When one robot is dropped
 
 - **The BioBuzz robot stays:** this repository is archived on GitHub (Settings → Archive).
