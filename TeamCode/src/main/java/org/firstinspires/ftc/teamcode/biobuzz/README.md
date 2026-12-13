@@ -175,10 +175,9 @@ roller = hardwareMap.get(DcMotorEx.class, HardwareNames.MOTOR_INTAKE);
 ```
 
 The comment next to each name in `HardwareNames.java` says which hub and port it uses,
-so that file is also our wiring sheet. TODO(TrialBot): the names in it are still the
-BioBuzz robot's; replace them with the TrialBot's (see `TRIALBOT.md`). The windmill and
-the two intake side wheels are **continuous** servos: in the Robot Controller app,
-configure them as "Continuous Rotation Servo".
+so that file is also our wiring sheet. The names are the TrialBot's, from its
+configuration "DemoBotConfig" (`LFMotor`, `IntakeMotor`, `LShooter`, `LeftLiftServo`, ...).
+The two lift servos are plain servos: in the Robot Controller app they are "Servo".
 
 ---
 

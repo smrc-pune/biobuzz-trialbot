@@ -22,7 +22,7 @@ brought across from BioBuzz (see "Bringing in BioBuzz changes" below).
 | What | Where | Now |
 | --- | --- | --- |
 | OpMode names | every `@TeleOp` / `@Autonomous` in `biobuzz/` | **Every name starts with `TrialBot`**, so the Driver Station shows which robot's code is installed: TrialBot TeleOp and TrialBot Auto (group **TrialBot**), TrialBot Test: Parts, TrialBot Robot Check, TrialBot Field Check 01, ... The guides give the test names without the prefix. File and class names stay the same. A new OpMode gets the prefix too. Pedro's tuning OpModes are the Quickstart's and keep their names |
-| Device names, hubs, ports, directions | `biobuzz/configurations/HardwareNames.java` | **TODO(TrialBot):** still the BioBuzz robot's |
+| Device names, hubs, ports, directions | `biobuzz/configurations/HardwareNames.java` | The TrialBot's, from its configuration `DemoBotConfig` (2026-12-13): 4 drive motors, `IntakeMotor`, 2 shooter motors, 2 lift servos, Pinpoint, `Arducam` webcam, `HuskeyLens`. Directions from the old code: **TODO(TrialBot):** check with Test: Parts |
 | Pedro drive tuning | `pedro/Constants.java` | **TODO(TrialBot):** still the BioBuzz robot's numbers |
 | Mechanism numbers (speeds, times) | `biobuzz/configurations/*Config.java` | **TODO(TrialBot):** still the BioBuzz robot's |
 | Mechanisms | `biobuzz/mechanisms/`, `biobuzz/subsystems/` | **TODO(TrialBot):** the BioBuzz intake, feeder and launcher. A mechanism the TrialBot has and BioBuzz does not (for example a lift) is added with `docs/HOW_TO_ADD_A_MECHANISM.md` |
@@ -81,9 +81,10 @@ the other robot's code.
 
 ## Next steps
 
-1. **Device names:** put the TrialBot's Driver Station names, hubs, ports and directions
-   into `HardwareNames.java` (`docs/NEW_ROBOT_CHECKLIST.md`, steps 1–3). Run **TrialBot Robot
-   Check** and **TrialBot Test: Parts** with the wheels off the floor.
+1. **Device names:** done (`HardwareNames.java`). Run **TrialBot Robot Check** and
+   **TrialBot Test: Parts** with the wheels off the floor, and fix any direction there.
+   TrialBot TeleOp and Auto still stop at INIT: the BioBuzz intake and feeder ask for
+   servos the TrialBot does not have, until step 3.
 2. **Drive tuning:** tune Pedro with our
    [Pedro tuning kit](https://github.com/smrc-pune/pedropathing/tree/main/pedro-tuning-kit)
    and `docs/TUNING.md`. The Quickstart tuners here are the fixed ones from BioBuzz `v0.3.5`:
