@@ -24,7 +24,7 @@ import org.firstinspires.ftc.teamcode.biobuzz.helpers.MatchInfo;
  * the flywheel slows too much ("flywheel too slow"), then IDLE "hopper empty". The "Fed"
  * line counts up to FEED_TOTAL_MS.
  * TO TUNE FEED_TOTAL_MS: launch a full hopper (4 balls). Balls left over: raise it. The
- * windmill keeps turning long after the last ball: lower it (a little spare time is good).
+ * lift stays up long after the last ball: lower it (a little spare time is good).
  * Flywheel slows a lot with each ball: check the PIDF and MIN_FEED_RPM in LauncherConfig.
  * TO TUNE THE LAUNCH SPEED: put the robot on our launch spot (FieldConfig.LAUNCH_SPOT), facing
  * the upward CELL. Launch a full hopper (4 balls). Short: raise LauncherConfig.LAUNCH_RPM in the Dashboard (try 100

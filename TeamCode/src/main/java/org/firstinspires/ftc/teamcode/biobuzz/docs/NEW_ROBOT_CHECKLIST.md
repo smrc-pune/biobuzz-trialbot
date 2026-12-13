@@ -41,8 +41,8 @@ Open `configurations/HardwareNames.java`. It is the wiring sheet.
 - [ ] Every device on the hub and port from step 1, with **exactly** the same name
       (capital letters count). The Pinpoint (goBILDA Pinpoint) on an I2C bus **other than 0** (Pedro needs this); each camera
       you fit: the webcam as a **Webcam** named `hiveCamera` (USB), the HuskyLens as
-      **HuskyLens** named `objectCamera` (both optional, `CAMERA_GUIDE.md`). The windmill and both intake side-wheel servos as
-      **Continuous Rotation Servo** (they are set to continuous mode with the goBILDA servo
+      **HuskyLens** named `objectCamera` (both optional, `CAMERA_GUIDE.md`). The two lift servos as plain **Servo**.
+      (A continuous servo would be **Continuous Rotation Servo**, set to continuous mode with the goBILDA servo
       programmer before they are mounted).
 - [ ] Save, and make it the **active** configuration.
 
@@ -65,7 +65,7 @@ Run **Test: Parts** (group "Tests"). D-pad up/down picks a device; only that one
       intake pulls in, launcher shoots out), and its encoder count goes UP. If not, flip its
       `..._REVERSED` value in `HardwareNames` (true ↔ false), deploy, check again.
 - [ ] Each **continuous servo** (listed as "continuous servo"): push the left stick UP gently.
-      The side wheels pull a ball IN, the windmill pushes a ball TOWARD the flywheel. If not,
+      (The TrialBot has none: its two lift servos are plain servos.) If one turns the wrong way,
       flip its `..._REVERSED` value. A servo listed as plain "servo" that spins nonstop is
       configured wrong: make it a Continuous Rotation Servo (step 2).
 - [ ] Each plain servo: move it SLOWLY with the right stick. Write down the positions where it is
@@ -127,9 +127,9 @@ For each one: run its test, change numbers live in the **Dashboard**
 (http://192.168.43.1:8080/dash → Configuration), then **type the good values into the config
 file and commit them** (`TUNING.md`, "Mechanism tuning").
 
-- [ ] **Test: Intake**: `IntakeConfig.COLLECT_POWER`, `REVERSE_POWER`, and the side wheels' `SIDE_COLLECT_POWER`, `SIDE_REVERSE_POWER`.
-- [ ] **Test: Feeder**: `FeederConfig.FEED_POWER` (hold A: the windmill pushes balls toward
-      the flywheel), `UNJAM_POWER` (hold B).
+- [ ] **Test: Intake**: `IntakeConfig.COLLECT_POWER`, `REVERSE_POWER`.
+- [ ] **Test: Feeder**: `FeederConfig` lift positions (hold A: the lift goes UP and pushes the
+      balls into the flywheels; let go: DOWN). No servo may push into a hard stop.
 - [ ] **Test: Launcher**: `LauncherConfig.SPEED_F`, then `SPEED_P`; check `TICKS_PER_REV`.
 - [ ] **Test: Launch** (needs step 6), robot on our launch spot facing the CELL:
       `LauncherConfig.LAUNCH_RPM` (and `MIN_FEED_RPM`, about 100 below it), then `FEED_TOTAL_MS`.
@@ -191,7 +191,7 @@ Follow `AUTO_GUIDE.md`, "Measuring a pose". Measure against **tile seams** (ever
 `TUNING.md`, "Then record the home baseline", and `MATCH_DAY.md` for what each check does.
 
 - [ ] In `FieldCheckConfig`: `FIELD_NAME` = `home`.
-- [ ] A check in `FieldCheck11_Mechanisms` for every mechanism the robot has (today: intake, launcher, launch with the windmill).
+- [ ] A check in `FieldCheck11_Mechanisms` for every mechanism the robot has (today: intake, launcher, launch with the lift).
 - [ ] The Field Checks are hidden for now (`@Disabled`): delete that line in each `fieldchecks/` file first.
 - [ ] Run **Field Check 01 … 12**, then **13 Summary**. Copy its numbers into the `BASELINE_`
       values in `FieldCheckConfig`, with `BASELINE_DATE`. Commit.
@@ -218,7 +218,7 @@ is done, delete the TODO line it answers.
 | File | The TODO | Step |
 | --- | --- | --- |
 | `configurations/HardwareNames.java` | names, ports, directions, the localizer | 1, 4, 6 (kit Stage 1) |
-| `configurations/FeederConfig.java`, `mechanisms/Feeder.java` | windmill powers (`FEED_POWER`, `UNJAM_POWER`) | 4, 8 |
+| `configurations/FeederConfig.java`, `mechanisms/Feeder.java` | lift positions (`LEFT_/RIGHT_UP_POSITION`, `LEFT_/RIGHT_DOWN_POSITION`) | 4, 8 |
 | `configurations/LauncherConfig.java` | the launch speed (`LAUNCH_RPM`) | 8 |
 | `configurations/CameraConfig.java`, `HardwareNames` (`USE_*`), `res/xml/teamwebcamcalibrations.xml` | the webcam's size, mount position, calibration, exposure; the HuskyLens's colour ids; switching each camera on | 9 |
 | `configurations/FieldConfig.java` (`CELL_*`) | the CELL places and directions, measured on a real field (the HIVE camera needs them) | 9, 11 |

@@ -24,8 +24,8 @@ brought across from BioBuzz (see "Bringing in BioBuzz changes" below).
 | OpMode names | every `@TeleOp` / `@Autonomous` in `biobuzz/` | **Every name starts with `TrialBot`**, so the Driver Station shows which robot's code is installed: TrialBot TeleOp and TrialBot Auto (group **TrialBot**), TrialBot Test: Parts, TrialBot Robot Check, TrialBot Field Check 01, ... The guides give the test names without the prefix. File and class names stay the same. A new OpMode gets the prefix too. Pedro's tuning OpModes are the Quickstart's and keep their names |
 | Device names, hubs, ports, directions | `biobuzz/configurations/HardwareNames.java` | The TrialBot's, from its configuration `DemoBotConfig` (2026-12-13): 4 drive motors, `IntakeMotor`, 2 shooter motors, 2 lift servos, Pinpoint, `Arducam` webcam, `HuskeyLens`. Directions from the old code: **TODO(TrialBot):** check with Test: Parts |
 | Pedro drive tuning | `pedro/Constants.java` | **TODO(TrialBot):** still the BioBuzz robot's numbers |
-| Mechanism numbers (speeds, times) | `biobuzz/configurations/*Config.java` | **TODO(TrialBot):** still the BioBuzz robot's |
-| Mechanisms | `biobuzz/mechanisms/`, `biobuzz/subsystems/` | **TODO(TrialBot):** the BioBuzz intake, feeder and launcher. A mechanism the TrialBot has and BioBuzz does not (for example a lift) is added with `docs/HOW_TO_ADD_A_MECHANISM.md` |
+| Mechanism numbers (speeds, times, positions) | `biobuzz/configurations/*Config.java` | `FeederConfig`: the lift positions from the old code (down 0.0, up 0.5). **TODO(TrialBot):** the launch speed and timing in `LauncherConfig` are still the BioBuzz robot's |
+| Mechanisms | `biobuzz/mechanisms/` | The TrialBot's: `Intake` is one roller motor (no side wheels); `Feeder` is the **lift** (two servos: up pushes the balls into the flywheels, down holds them); `Launcher` drives **two** flywheel motors at the same speed. The launch sequence (`LaunchStateMachine`) is BioBuzz's, unchanged |
 | Front page, this file | `.github/README.md`, `TRIALBOT.md` | TrialBot's own |
 
 Everything else is the same as BioBuzz and should stay that way. The guides in
@@ -81,16 +81,17 @@ the other robot's code.
 
 ## Next steps
 
-1. **Device names:** done (`HardwareNames.java`). Run **TrialBot Robot Check** and
-   **TrialBot Test: Parts** with the wheels off the floor, and fix any direction there.
-   TrialBot TeleOp and Auto still stop at INIT: the BioBuzz intake and feeder ask for
-   servos the TrialBot does not have, until step 3.
+1. **Device names and directions:** done (`HardwareNames.java`, directions from the old
+   TrialBot code). Run **TrialBot Robot Check** and **TrialBot Test: Parts** with the
+   wheels off the floor, and fix any direction there.
 2. **Drive tuning:** tune Pedro with our
    [Pedro tuning kit](https://github.com/smrc-pune/pedropathing/tree/main/pedro-tuning-kit)
    and `docs/TUNING.md`. The Quickstart tuners here are the fixed ones from BioBuzz `v0.3.5`:
    the Pinpoint tuner can measure the pod offsets by spinning the robot itself.
-3. **Mechanisms:** match `mechanisms/`, `subsystems/` and their `*Config` numbers to the
-   TrialBot's hardware; add any mechanism BioBuzz does not have.
+3. **Mechanisms:** written for the TrialBot's hardware. Check each one on the robot:
+   **Test: Intake**, **Test: Feeder** (the lift positions), **Test: Launcher** (both
+   flywheels reach the speed), then **Test: Launch**. Watch that the lift going down and up
+   between balls works (`LaunchStateMachine`); then tune `LauncherConfig`.
 4. Carry on with `docs/NEW_ROBOT_CHECKLIST.md` to match-ready.
 
 Until steps 1 and 2 are done, **do not run a driving OpMode on the TrialBot**: the names

@@ -34,11 +34,11 @@ import org.firstinspires.ftc.teamcode.biobuzz.helpers.MatchLogger;
  *   X                 SERVO: go to the middle (0.5)
  *
  * A continuous servo (configured as "Continuous Rotation Servo") spins like a small
- * motor: our windmill and the two intake side wheels. A plain servo moves to a position.
+ * motor (the TrialBot has none). A plain servo moves to a position: the two lift servos.
  *
  * WHAT TO WATCH: push the left stick UP. A motor or continuous servo should turn the way
- * that moves the mechanism "forward": intake roller and side wheels pull balls IN, the
- * windmill pushes balls TOWARD the flywheel, the launcher throws OUT. If it turns the
+ * that moves the mechanism "forward": the intake roller pulls balls IN, both launcher
+ * motors throw OUT. A lift servo should go UP as its position goes up. If it turns the
  * other way while its REVERSED value in HardwareNames is false, set it to true (and the
  * other way round). This test does not use those values: it shows how each device turns
  * as wired. A motor's encoder count should go UP. "MISSING" means the

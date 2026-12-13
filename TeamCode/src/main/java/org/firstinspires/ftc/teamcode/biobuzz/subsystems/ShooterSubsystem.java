@@ -64,7 +64,7 @@ public class ShooterSubsystem extends Subsystem {
         launcher.spinUp();
     }
 
-    /** Auto INIT only: keep the 4 preloaded balls in (windmill stopped; it does not move, G304). */
+    /** Auto INIT only: keep the 4 preloaded balls in (the lift goes DOWN, the only move allowed in INIT, G304). */
     public void holdPreloads() {
         feeder.hold();
     }

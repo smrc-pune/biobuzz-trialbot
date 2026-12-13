@@ -24,10 +24,12 @@ import org.firstinspires.ftc.teamcode.biobuzz.mechanisms.Launcher;
  *    +------------------+          (or a HIVE TIP)         |
  *    +--------------- fed FEED_TOTAL_MS in total ----------+
  *
- * The feeder is a windmill. It turns nonstop while the flywheel is at
- * least LauncherConfig.MIN_FEED_RPM. Each ball slows the flywheel a little; if it drops
- * below MIN_FEED_RPM, the windmill stops (SPINNING_UP) until the flywheel is back up to
- * speed. When the windmill has turned for FEED_TOTAL_MS in total, the hopper is empty.
+ * The feeder is the TrialBot's lift. It is UP (feeding) while the flywheels are at least
+ * LauncherConfig.MIN_FEED_RPM. Each ball slows the flywheels a little; if they drop below
+ * MIN_FEED_RPM, the lift goes DOWN (SPINNING_UP) until they are back up to speed. When the
+ * lift has been up for FEED_TOTAL_MS in total, the hopper is empty.
+ * TODO(TrialBot): check on the robot that the lift going down and up again between balls
+ * works; if not, keep it up for the whole FEED_TOTAL_MS.
  * The robot cannot count balls, so it does not try: it feeds long enough for 4.
  *
  * The flywheel always spins at ONE speed, LauncherConfig.LAUNCH_RPM, tuned from our launch
@@ -45,9 +47,9 @@ public class LaunchStateMachine extends StateMachine {
 
     // ==================== 1. STATES ====================
     public enum State {
-        IDLE,          // windmill stopped (balls held back); flywheel at idle speed
-        SPINNING_UP,   // windmill stopped; flywheel speeding up to LAUNCH_RPM
-        FEEDING        // windmill turning: balls go into the flywheel
+        IDLE,          // lift down (balls held back); flywheel at idle speed
+        SPINNING_UP,   // lift down; flywheel speeding up to LAUNCH_RPM
+        FEEDING        // lift up: balls go into the flywheel
     }
 
     private final Feeder feeder;
@@ -55,7 +57,7 @@ public class LaunchStateMachine extends StateMachine {
     private final StateTimer timer = new StateTimer();
     private final StateLog log = new StateLog("Launch");
     private State state = State.IDLE;
-    private double fedMs = 0;   // how long the windmill has turned in this launch, before this FEEDING
+    private double fedMs = 0;   // how long the lift has been up in this launch, before this FEEDING
 
     public LaunchStateMachine(Feeder feeder, Launcher launcher) {
         this.feeder = feeder;
@@ -92,7 +94,7 @@ public class LaunchStateMachine extends StateMachine {
 
         switch (state) {
             case IDLE:
-                // DO: nothing. (goTo() stopped the windmill and set the flywheel to idle.)
+                // DO: nothing. (goTo() put the lift down and set the flywheel to idle.)
                 break;
 
             case SPINNING_UP:
@@ -135,14 +137,14 @@ public class LaunchStateMachine extends StateMachine {
         if (newState == state) {
             return;
         }
-        if (state == State.FEEDING) {   // leaving FEEDING: add up how long the windmill turned
+        if (state == State.FEEDING) {   // leaving FEEDING: add up how long the lift was up
             fedMs += timer.milliseconds();
             MatchLogger.event("LAUNCH", String.format("fed %.0f of %.0f ms", fedMs, LauncherConfig.FEED_TOTAL_MS));
         }
         log.record(state, newState, reason);
         state = newState;
         timer.reset();
-        if (state == State.IDLE) {   // entering IDLE: windmill stopped, flywheel at idle
+        if (state == State.IDLE) {   // entering IDLE: lift down, flywheel at idle
             feeder.hold();
             launcher.idle();
         }
@@ -157,7 +159,7 @@ public class LaunchStateMachine extends StateMachine {
         return state;
     }
 
-    /** How long the windmill has turned in this launch, in milliseconds. */
+    /** How long the lift has been up in this launch, in milliseconds. */
     public double getFedMs() {
         if (state == State.FEEDING) {
             return fedMs + timer.milliseconds();

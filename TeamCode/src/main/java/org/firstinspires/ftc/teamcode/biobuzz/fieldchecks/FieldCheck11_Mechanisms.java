@@ -16,11 +16,11 @@ import org.firstinspires.ftc.teamcode.biobuzz.helpers.StateTimer;
  *
  * FieldCheck11_Mechanisms.java  -  one bench check per mechanism, through the subsystems.   ROLE: OpMode (field check)
  *
- * NO BALLS in the robot; hands clear of the intake, windmill and flywheel. Press PLAY:
- *   INTAKE     roller + both side wheels run for 1 s     PASS: not FAULTED (WATCH: all three turn, inward)
+ * NO BALLS in the robot; hands clear of the intake, lift and flywheels. Press PLAY:
+ *   INTAKE     the roller runs for 1 s                   PASS: not FAULTED (WATCH: it turns inward)
  *   LAUNCHER   spins up (to LAUNCH_RPM)                  PASS: up to speed within SPIN_UP_TIMEOUT_MS
  *   LAUNCH     robot.shooter.launch() with an empty      PASS: it feeds for FEED_TOTAL_MS and ends
- *              hopper: the windmill turns                      (WATCH: the windmill turns toward the flywheel)
+ *              hopper: the lift goes up                        (WATCH: both lift servos go up together)
  *   ALL        every mechanism (cameras too)             PASS: none FAULTED
  * The servos have no sensors, so "turns the right way" is for the crew to watch.
  */
@@ -46,7 +46,7 @@ public class FieldCheck11_Mechanisms extends OpMode {
     public void init() {
         t = DashboardTelemetry.create(telemetry);
         robot = new Robot(hardwareMap);
-        t.addLine("Field Check 11: NO BALLS, hands clear. The intake, windmill and flywheel will run. Press PLAY.");
+        t.addLine("Field Check 11: NO BALLS, hands clear. The intake, lift and flywheels will run. Press PLAY.");
         t.update();
     }
 
@@ -73,7 +73,7 @@ public class FieldCheck11_Mechanisms extends OpMode {
             case LAUNCHER:
                 if (robot.shooter.isUpToSpeed()) {
                     text += String.format("launcher up to speed in %.1f s; ", phaseTimer.seconds());
-                    robot.shooter.launch();   // the whole launch, through the subsystem: the windmill turns
+                    robot.shooter.launch();   // the whole launch, through the subsystem: the lift goes up
                     phase = Phase.LAUNCH;
                     phaseTimer.reset();
                 } else if (phaseTimer.isTimeUp(LauncherConfig.SPIN_UP_TIMEOUT_MS)) {

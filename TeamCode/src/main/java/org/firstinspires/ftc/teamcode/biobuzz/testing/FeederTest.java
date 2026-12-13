@@ -15,12 +15,13 @@ import org.firstinspires.ftc.teamcode.biobuzz.mechanisms.Feeder;
  *
  * FeederTest.java  -  test the FEEDER by itself.                               ROLE: OpMode (test)
  *
- * CONTROLS (gamepad 1):   A (hold) = feed    B (hold) = unjam (backwards)    let go = stop
- * WHAT TO WATCH: the windmill turns while A is held, and each paddle pushes a ball toward
- * the flywheel. If it turns the other way, flip SERVO_FEEDER_REVERSED in HardwareNames.
- * Let go: it stops and keeps the balls back. Try FeederConfig.FEED_POWER and UNJAM_POWER
- * live in the Dashboard, then type good values into FeederConfig.java.
- * The flywheel is NOT running here: to watch balls fly, use "Test: Launch".
+ * CONTROLS (gamepad 1):   A (hold) = lift UP (feed)    let go = lift DOWN (hold)
+ * WHAT TO WATCH: nothing moves until the first press. Both lift servos go up together
+ * while A is held and down when you let go. If one side moves the wrong way, flip
+ * SERVO_LIFT_LEFT_REVERSED or SERVO_LIFT_RIGHT_REVERSED in HardwareNames. Try the
+ * FeederConfig positions live in the Dashboard (start with small changes: a servo pushed
+ * into a hard stop gets hot), then type good values into FeederConfig.java.
+ * The flywheels are NOT running here: to watch balls fly, use "Test: Launch".
  */
 @TeleOp(name = "TrialBot Test: Feeder", group = "Tests")
 public class FeederTest extends OpMode {
@@ -46,20 +47,19 @@ public class FeederTest extends OpMode {
     @Override
     public void loop() {
         boolean feed = pad.isAHeld();
-        boolean unjam = pad.isBHeld();
+        boolean pressedOnce = feed || feeder.isFeeding() || feeder.getLeftPosition() >= 0;
 
         if (feed) {
             feeder.feed();
-        } else if (unjam) {
-            feeder.unjam();
-        } else {
-            feeder.hold();
+        } else if (pressedOnce) {
+            feeder.hold();   // only after the first press: nothing moves before that
         }
         feeder.runUpdate();
 
-        t.addLine("A (hold) = feed   B (hold) = unjam   let go = stop");
+        t.addLine("A (hold) = lift UP (feed)   let go = lift DOWN (hold)");
         t.addData("isFeeding()", feeder.isFeeding());
-        t.addData("getPower()", feeder.getPower());
+        t.addData("Positions (left / right)", String.format("%.2f / %.2f",
+                feeder.getLeftPosition(), feeder.getRightPosition()));
         t.addData("isFaulted()", feeder.isFaulted());
         feeder.addTelemetry(t);
         t.update();

@@ -383,22 +383,22 @@ public class Intake extends Mechanism {
 
 | | |
 | --- | --- |
-| Devices | `MOTOR_INTAKE` (roller), `SERVO_INTAKE_LEFT` and `SERVO_INTAKE_RIGHT` (continuous servos turning the side wheels at the front corners; DESIGN-REVIEW section 14, H5). The sketch above shows the roller only |
-| Verbs | `collect()` (roller `IntakeConfig.COLLECT_POWER`, side wheels `SIDE_COLLECT_POWER`), `reverse()` (`REVERSE_POWER`, `SIDE_REVERSE_POWER`); off = `runStop()`. All three devices always run together |
+| Devices | `MOTOR_INTAKE` (roller, a REV Core Hex motor) |
+| Verbs | `collect()` (`IntakeConfig.COLLECT_POWER`), `reverse()` (`REVERSE_POWER`); off = `runStop()` |
 | Questions | `isCollecting()`, `isReversing()`, `getPower()` |
 | `update()` | Nothing yet (stall detection is a future improvement, section 14) |
-| Log | `intake_power`, `intake_side_power`; EVENT `INTAKE:power <p>, side wheels <s>` / `INTAKE:off` on each change. (Motor current is not logged: reading it is a hub command every loop; it comes with stall detection) |
+| Log | `intake_power`; EVENT `INTAKE:power <p>` / `INTAKE:off` on each change. (Motor current is not logged: reading it is a hub command every loop; it comes with stall detection) |
 
 ### 5.2 Feeder
 
 | | |
 | --- | --- |
-| Devices | `SERVO_FEEDER` (`windmillServo`): a continuous servo turning a 4-paddle windmill (DESIGN-REVIEW section 14, H1) |
-| Verbs | `feed()` (turn: balls go into the flywheel one after another), `hold()` (power 0: the paddles keep the balls back), `unjam()` (backwards); `stop()` = power 0 |
-| Questions | `isFeeding()`, `getPower()` |
-| `update()` | Nothing (when and how long to feed is the state machine's job). A power is sent only when it changes |
-| Config | `FeederConfig.FEED_POWER` (1.0), `UNJAM_POWER` (−0.5) |
-| Log | `feeder_power`; EVENT `FEEDER:power <p>` / `FEEDER:off` on each change |
+| Devices | `SERVO_LIFT_LEFT`, `SERVO_LIFT_RIGHT`: the TrialBot's lift, two plain servos moved together |
+| Verbs | `feed()` (lift UP: balls go into the flywheels), `hold()` (lift DOWN: balls stay in the hopper); `stop()` = DOWN, only if the lift has moved. Nothing moves before the first `feed()` or `hold()` |
+| Questions | `isFeeding()`, `getLeftPosition()`, `getRightPosition()` |
+| `update()` | Re-sends the positions for what it was asked (when and how long to feed is the state machine's job). A position is sent only when it changes, so Dashboard edits are used at once |
+| Config | `FeederConfig.LEFT_UP_POSITION`, `RIGHT_UP_POSITION` (0.5), `LEFT_DOWN_POSITION`, `RIGHT_DOWN_POSITION` (0.0), from the old TrialBot code |
+| Log | `feeder_left_position`, `feeder_right_position`; EVENT `FEEDER:lift up/down (<left> / <right>)` on each change |
 
 There is no Storage mechanism: the hopper has no sensors, so the robot does not know how many balls it holds or their colours. Storage sensing is a future improvement (section 14).
 
@@ -406,12 +406,12 @@ There is no Storage mechanism: the hopper has no sensors, so the robot does not 
 
 | | |
 | --- | --- |
-| Devices | `MOTOR_LAUNCHER` (flywheel with encoder: a 1:1 bare motor, 28 ticks per turn, 96 mm wheel) |
+| Devices | `MOTOR_LAUNCHER` and `MOTOR_LAUNCHER_RIGHT` (two flywheels, each a goBILDA 5202 with encoder, 28 ticks per turn). Both get the same target speed and PIDF; the RPM is their average |
 | Verbs | `spinUp()` (`LAUNCH_RPM`), `idle()` (`IDLE_RPM`), `stop()` |
 | Questions | `isUpToSpeed()` (within `SPEED_TOLERANCE_RPM`), `isFastEnoughToFeed()` (at least `MIN_FEED_RPM`), `getRpm()`, `getTargetRpm()` |
 | `update()` | Reads the speed once per loop (`getVelocity()`, ticks/s → RPM with `TICKS_PER_REV`). Velocity control is in the motor (`RUN_USING_ENCODER`, `setVelocity`, PIDF from `LauncherConfig.SPEED_P/I/D/F`); `update()` re-sends the PIDF only when a Dashboard edit changed it. Zero power = FLOAT (coast) |
 | Launch speed | `LauncherConfig.LAUNCH_RPM` (2680, goBILDA's starting value; PIDF 40 / 0 / 0 / 12.5): ONE speed, tuned from `FieldConfig.LAUNCH_SPOT`, for both POLLEN and NECTAR (the robot does not know which ball is next). The launch spot is about the same distance from both CELLS (31 in to A, 33 in to B, from the guessed poses), so one speed serves before and after a TIP. A speed that follows the distance is a future improvement (section 14) |
-| Log | `launcher_rpm`, `launcher_target_rpm` (also on the Dashboard graph) |
+| Log | `launcher_rpm` (average), `launcher_left_rpm`, `launcher_right_rpm`, `launcher_target_rpm` (also on the Dashboard graph) |
 
 ### 5.4 HiveCamera (USB webcam, looks up)
 
@@ -491,9 +491,9 @@ Every state machine has the same four sections (R3): **1. States** (the `enum`, 
 
 `start()` is refused with a warning when the feeder or launcher is FAULTED, or while already launching.
 
-The feeder is a windmill on a continuous servo, run nonstop while the flywheel is fast enough. Each ball slows the flywheel; below `MIN_FEED_RPM` the windmill stops until the flywheel is back up to speed (the old RECOVERING state is the same as SPINNING_UP, so it was merged). The robot cannot count balls, so it does not try: it feeds for `FEED_TOTAL_MS` in total, enough to empty a full hopper. It never runs the intake (DESIGN-REVIEW section 14, H2). Telemetry shows "Fed x of y s".
+The feeder is the TrialBot's lift: UP while the flywheels are fast enough. Each ball slows the flywheels; below `MIN_FEED_RPM` the lift goes DOWN until the flywheel is back up to speed (the old RECOVERING state is the same as SPINNING_UP, so it was merged). The robot cannot count balls, so it does not try: it feeds for `FEED_TOTAL_MS` in total, enough to empty a full hopper. It never runs the intake (DESIGN-REVIEW section 14, H2). Telemetry shows "Fed x of y s".
 
-The flywheel always spins at `LAUNCH_RPM`, so the state machine does not need to know where the robot is (it does not use Drive). After the operator presses "TIPPED", `MatchInfo.secondsSinceTip()` stops the windmill for `LauncherConfig.TIP_PAUSE_MS` (manual 10.5.1).
+The flywheel always spins at `LAUNCH_RPM`, so the state machine does not need to know where the robot is (it does not use Drive). After the operator presses "TIPPED", `MatchInfo.secondsSinceTip()` keeps the lift down for `LauncherConfig.TIP_PAUSE_MS` (manual 10.5.1).
 
 ---
 
@@ -717,8 +717,8 @@ All are mentor zone and share `helpers/FieldCheckHelper` (grades, results, `FIEL
 | `DriveConfig` | `STICK_DEADZONE` (0.05), `RED_DRIVER_HEADING_DEG` (0), `BLUE_DRIVER_HEADING_DEG` (180), `AIM_P` (1.0), `AIM_D` (0.05) |
 | `FieldConfig` | `FIELD_CENTRE_IN`; `START_NEAR_GARDEN_*`, `START_MIDDLE_*`; `OWN_SIDE_MARGIN_IN`; `LAUNCH_SPOT_*`; `LOADING_APPROACH_*`, `LOADING_PARK_*`; `RESET_CORNER_*`; `CELL_A_*`, `CELL_B_*` (from the field picture; `*_FACING_DEG` = which way the tag strip runs, for the HIVE camera), `START_CELL_A_UP`; `HIVE_KEEP_OUT_*` (all RED, inches/degrees; guesses) |
 | `AutoConfig` | `enum Start`; `START` (`WALL_NEAR_GARDEN`), `START_DELAY_S` (0) – decided before the match; `DRIVE_TIMEOUT_MS` 4000, `LAUNCH_TIMEOUT_MS` 6000, `PARK_TIMEOUT_MS` 4000, `PARK_BY_S` 26 |
-| `IntakeConfig` | `COLLECT_POWER` (1.0), `REVERSE_POWER` (−0.6), `SIDE_COLLECT_POWER` (1.0), `SIDE_REVERSE_POWER` (−0.6) |
-| `FeederConfig` | `FEED_POWER` (1.0), `UNJAM_POWER` (−0.5) |
+| `IntakeConfig` | `COLLECT_POWER` (1.0), `REVERSE_POWER` (−0.6) |
+| `FeederConfig` | `LEFT_UP_POSITION`, `RIGHT_UP_POSITION` (0.5), `LEFT_DOWN_POSITION`, `RIGHT_DOWN_POSITION` (0.0) |
 | `LauncherConfig` | `TICKS_PER_REV` (28), `SPEED_P/I/D/F` (40 / 0 / 0 / 12.5), `IDLE_RPM` (0), `SPEED_TOLERANCE_RPM` (100), `LAUNCH_RPM` (2680), `MIN_FEED_RPM` (2570), `SPIN_UP_TIMEOUT_MS` (2500), `FEED_TOTAL_MS` (2000), `TIP_PAUSE_MS` (1500), `AIM_OFFSET_DEG` (0) |
 | `CameraConfig` | HIVE camera: `WEBCAM_*` size, exposure, gain, decimation, mount position, `WEBCAM_CALIBRATED`, `WEBCAM_NO_PICTURE_MS` (2000), `CELL_FRAME_MIRRORED`; the fix: `POSE_FIX_ON` (true), `FIX_MIN_TAGS` (2), `FIX_MAX_AGE_MS` (150), `FIX_MAX_RANGE_IN` (72), `FIX_MAX_SPEED_IN_PER_S` (2), `FIX_MAX_HEADING_DIFF_DEG` (10), `FIX_MAX_JUMP_IN` (12), `FIX_EVERY_MS` (500), `FIX_MIN_JUMP_IN` (0.5); the CELL AprilTag numbers and SDK names. Object camera: `OBJECT_SAMPLE_MS`, `OBJECT_IMAGE_WIDTH_PX`, `RED_NECTAR_ID`, `BLUE_NECTAR_ID`, `POLLEN_ID` |
 | `ControlsConfig` | `TRIGGER_THRESHOLD`, `SET_POSE_HOLD_MS`, rumble lengths, match-time warnings, `PARTS_TEST_*`, `ROBOT_CHECK_MOTOR_*`, the button list as comments |

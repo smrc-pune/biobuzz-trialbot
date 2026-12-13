@@ -2,7 +2,7 @@
 
 Example: a **Gate** – one servo that opens and closes. It keeps balls in the hopper, so
 it belongs to the **shooter** job: it goes in `ShooterSubsystem`. (The Gate is only an
-example, a plain positional servo. For a continuous servo, see `Feeder.java` or the side wheels in `Intake.java`.)
+example, a plain positional servo. For two servos that move together, see the lift in `Feeder.java`.)
 
 ```
   OpMode  --robot.shooter.openGate()-->  ShooterSubsystem  --gate.open()-->  Gate (mechanism)

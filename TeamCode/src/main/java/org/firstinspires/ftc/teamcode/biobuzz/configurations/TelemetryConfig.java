@@ -22,7 +22,7 @@ public class TelemetryConfig {
     // ---- One switch per part ----
     public static boolean DRIVE = true;                // drive mode, who is driving, pose, warnings
     public static boolean INTAKE = false;              // intake power
-    public static boolean FEEDER = false;              // windmill power
+    public static boolean FEEDER = false;              // lift positions
     public static boolean LAUNCHER = true;             // flywheel speed and target
     public static boolean HIVE_CAMERA = false;         // what the HIVE camera (webcam) sees: CELL, tags, where we are
     public static boolean OBJECT_CAMERA = false;       // what the object camera (HuskyLens) sees: NECTAR, POLLEN

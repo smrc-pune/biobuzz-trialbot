@@ -14,16 +14,20 @@ import org.firstinspires.ftc.teamcode.biobuzz.helpers.MatchLogger;
 /**
  * STUDENTS: you will change this file.
  *
- * Launcher.java  -  the flywheel that throws balls into the upward CELL.       ROLE: mechanism
+ * Launcher.java  -  the two flywheels that throw balls into the upward CELL.  ROLE: mechanism
  * PATTERN: Adapter + Template Method.
  *
  *   spinUp()                spin at LAUNCH_RPM, the one launch speed in LauncherConfig
  *   idle()                  spin at IDLE_RPM between launches
  *   isUpToSpeed()           true when the flywheel is within SPEED_TOLERANCE_RPM of its target
- *   isFastEnoughToFeed()    true while it is at least MIN_FEED_RPM (the windmill may turn)
+ *   isFastEnoughToFeed()    true while it is at least MIN_FEED_RPM (the lift may go up)
  *
- * The speed is held by the motor controller itself (RUN_USING_ENCODER + setVelocity), with
- * the PIDF numbers in LauncherConfig. update() reads the speed once per loop, and sends a
+ * THE HARDWARE (TrialBot): TWO flywheel motors, "LShooter" (Control Hub) and "RShooter"
+ * (Expansion Hub), each with its own encoder. Both get the same target speed and the same
+ * PIDF; each hub holds its own motor's speed. "rpm" is the average of the two.
+ *
+ * The speed is held by the motor controllers themselves (RUN_USING_ENCODER + setVelocity),
+ * with the PIDF numbers in LauncherConfig. update() reads the speed once per loop, and sends a
  * new target speed or new PIDF numbers if someone changed them in the Dashboard.
  *
  * TRACING A BUG: never "up to speed" -> compare RPM and target on telemetry. Far below: the
@@ -32,13 +36,16 @@ import org.firstinspires.ftc.teamcode.biobuzz.helpers.MatchLogger;
  */
 public class Launcher extends Mechanism {
 
-    private final DcMotorEx flywheel;
+    private final DcMotorEx flywheel;        // left, MOTOR_LAUNCHER
+    private final DcMotorEx flywheelRight;   // right, MOTOR_LAUNCHER_RIGHT
     // What we were asked for. update() looks the speed up in LauncherConfig EVERY loop, so a
     // speed changed in the Dashboard is used at once.
     private boolean launchSpeedWanted = false;
     private boolean idleSpeedWanted = false;
     private double targetRpm = 0;
-    private double rpm = 0;                // measured in update(), once per loop
+    private double rpm = 0;                // average of both, measured in update(), once per loop
+    private double leftRpm = 0;
+    private double rightRpm = 0;
     private double appliedTicksPerSecond = -1;   // the speed last sent to the motor
     private double appliedP = -1, appliedI = -1, appliedD = -1, appliedF = -1;
 
@@ -52,6 +59,14 @@ public class Launcher extends Mechanism {
         }
         flywheel.setMode(DcMotor.RunMode.RUN_USING_ENCODER);   // a setting, not a movement
         flywheel.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);   // coast down, don't brake
+        flywheelRight = hardwareMap.get(DcMotorEx.class, HardwareNames.MOTOR_LAUNCHER_RIGHT);
+        if (HardwareNames.MOTOR_LAUNCHER_RIGHT_REVERSED) {
+            flywheelRight.setDirection(DcMotor.Direction.REVERSE);
+        } else {
+            flywheelRight.setDirection(DcMotor.Direction.FORWARD);
+        }
+        flywheelRight.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+        flywheelRight.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
         applySpeedControl();
         // Nothing moves here: robots must stay still during INIT (rule G304.H).
     }
@@ -111,6 +126,7 @@ public class Launcher extends Mechanism {
         }
         appliedTicksPerSecond = ticksPerSecond;
         flywheel.setVelocity(ticksPerSecond);
+        flywheelRight.setVelocity(ticksPerSecond);
     }
 
     /** Send the PIDF numbers to the motor controller, only when they changed. */
@@ -124,12 +140,15 @@ public class Launcher extends Mechanism {
         appliedD = LauncherConfig.SPEED_D;
         appliedF = LauncherConfig.SPEED_F;
         flywheel.setVelocityPIDFCoefficients(appliedP, appliedI, appliedD, appliedF);
+        flywheelRight.setVelocityPIDFCoefficients(appliedP, appliedI, appliedD, appliedF);
     }
 
     // ---- Filled in for Mechanism ----
     @Override
     protected void update() {
-        rpm = flywheel.getVelocity() * 60.0 / LauncherConfig.TICKS_PER_REV;
+        leftRpm = flywheel.getVelocity() * 60.0 / LauncherConfig.TICKS_PER_REV;
+        rightRpm = flywheelRight.getVelocity() * 60.0 / LauncherConfig.TICKS_PER_REV;
+        rpm = (leftRpm + rightRpm) / 2.0;
         applySpeedControl();
         applySpeed();   // a new LAUNCH_RPM, IDLE_RPM or TICKS_PER_REV from the Dashboard
     }
@@ -141,6 +160,7 @@ public class Launcher extends Mechanism {
         targetRpm = 0;
         appliedTicksPerSecond = -1;   // so the next spinUp() is sent again
         flywheel.setPower(0);
+        flywheelRight.setPower(0);
     }
 
     @Override
@@ -149,7 +169,8 @@ public class Launcher extends Mechanism {
         if (isUpToSpeed()) {
             ready = "  READY";
         }
-        t.addData("Launcher", String.format("%.0f / %.0f RPM", rpm, targetRpm) + ready);
+        t.addData("Launcher", String.format("%.0f / %.0f RPM (left %.0f, right %.0f)",
+                rpm, targetRpm, leftRpm, rightRpm) + ready);
         if (TelemetryConfig.DETAILS) {
             PIDFCoefficients pidf = flywheel.getPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER);
             t.addData("Launcher PIDF", String.format("%.1f %.1f %.1f %.1f", pidf.p, pidf.i, pidf.d, pidf.f));
@@ -159,6 +180,8 @@ public class Launcher extends Mechanism {
     @Override
     protected void addLogValues() {
         MatchLogger.value("launcher_rpm", rpm);
+        MatchLogger.value("launcher_left_rpm", leftRpm);
+        MatchLogger.value("launcher_right_rpm", rightRpm);
         MatchLogger.value("launcher_target_rpm", targetRpm);
     }
 

@@ -34,13 +34,13 @@ public class LauncherConfig {
 
     // ---- The launch speed (see above) ----
     public static double LAUNCH_RPM = 2680;           // the ONE launch speed, tuned from our launch spot
-    public static double MIN_FEED_RPM = 2570;         // the windmill turns only while the flywheel is at least this fast.
+    public static double MIN_FEED_RPM = 2570;         // the lift is up only while the flywheels are at least this fast.
                                                       // Change it with LAUNCH_RPM: about 100 below it
 
     // ---- Launching (LaunchStateMachine) ----
     public static double SPIN_UP_TIMEOUT_MS = 2500;   // give up if the flywheel is not up to speed by then
                                                       // (at the start, and each time it slows while feeding)
-    public static double FEED_TOTAL_MS = 2000;        // the windmill turns this long in total: enough to empty
+    public static double FEED_TOTAL_MS = 2000;        // the lift is up this long in total: enough to empty
                                                       // a full hopper (4 balls). TODO(BioBuzz): time it on the robot
     public static double TIP_PAUSE_MS = 1500;         // after "HIVE tipped", wait this long before the next feed
 

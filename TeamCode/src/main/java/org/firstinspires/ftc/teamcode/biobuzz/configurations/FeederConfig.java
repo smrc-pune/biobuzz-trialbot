@@ -7,14 +7,18 @@ import com.acmerobotics.dashboard.config.Config;
  *
  * FeederConfig.java  -  numbers for the feeder (mechanisms/Feeder.java).       ROLE: config
  *
- * The feeder is a windmill on a CONTINUOUS servo: these are powers (-1.0 to 1.0), not
- * positions. Try them with "Test: Feeder", then type good values in here.
- * How LONG it feeds, and how fast the flywheel must be, are in LauncherConfig.
+ * The feeder is the TrialBot's LIFT: two plain servos, so these are POSITIONS (0.0 to 1.0),
+ * not powers. The starting numbers come from the old TrialBot code (down 0.0, up 0.5).
+ * TODO(TrialBot): check them with "Test: Feeder": UP must push the balls into the flywheels,
+ * and neither position may push a servo into a hard stop. Then type good values in here.
+ * How LONG it feeds, and how fast the flywheels must be, are in LauncherConfig.
  *
  * Live edits in FTC Dashboard are LOST when the app restarts; type good values back in here.
  */
 @Config
 public class FeederConfig {
-    public static double FEED_POWER = 1.0;    // windmill power while feeding (goBILDA's example: 1.0)
-    public static double UNJAM_POWER = -0.5;  // windmill power backwards, to free a stuck ball
+    public static double LEFT_DOWN_POSITION = 0.0;    // lift down: balls stay in the hopper
+    public static double RIGHT_DOWN_POSITION = 0.0;
+    public static double LEFT_UP_POSITION = 0.5;      // lift up: balls go into the flywheels
+    public static double RIGHT_UP_POSITION = 0.5;
 }

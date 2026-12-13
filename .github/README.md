@@ -10,9 +10,10 @@ Android Studio and build: everything it needs is in here.
 > files hold the TrialBot's own values, and how BioBuzz changes are brought in.
 
 > **Status: set-up, not run on the TrialBot yet.** The code is BioBuzz `v0.3.5`. The match
-> OpModes are **TrialBot TeleOp** and **TrialBot Auto**. `HardwareNames` has the TrialBot's device names;
-> the Pedro drive numbers and the mechanisms are still the BioBuzz robot's, marked
-> `TODO(TrialBot)`: **do not run a driving OpMode on the TrialBot** until the drive is tuned
+> OpModes are **TrialBot TeleOp** and **TrialBot Auto**. `HardwareNames` has the TrialBot's device names
+> and directions, and the mechanisms match its hardware (a roller intake, the lift as the
+> feeder, two flywheels), not yet tried on the robot. The Pedro drive numbers are still the
+> BioBuzz robot's: **do not run a driving OpMode on the TrialBot** until the drive is tuned
 > ([`TRIALBOT.md`](../TRIALBOT.md), "Next steps").
 
 ## Start here

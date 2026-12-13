@@ -58,15 +58,15 @@ The robot is the TrialBot: a mecanum drive with a Pinpoint and 2 odometry pods, 
 | Part of the robot | Job in the game | Hardware |
 | --- | --- | --- |
 | **Drive** | Mecanum drivetrain; field-centric driving; Pedro Pathing paths | 4 drive motors, 19.2:1 (Control Hub), goBILDA Pinpoint with 2 odometry pods |
-| **Intake** | Picks up POLLEN from the tiles and the FLOWER Retrieval Opening, and NECTAR from the LOADING ZONE (TODO(TrialBot): check that a NECTAR fits the intake and feeder) | One roller motor, 50.9:1 (Expansion Hub), and 2 continuous servos turning the side wheels at the front corners (Expansion Hub) |
-| **Feeder** | Pushes the balls from the hopper into the launcher, one after another, while the flywheel is fast enough | A 4-paddle windmill on one continuous servo (Expansion Hub) |
-| **Launcher** | Flywheel that launches POLLEN or NECTAR into the upward CELL | One flywheel motor with encoder, 1:1 (bare motor, 28 ticks per turn), 96 mm wheel and a curved hood (Expansion Hub) |
+| **Intake** | Picks up POLLEN from the tiles and the FLOWER Retrieval Opening, and NECTAR from the LOADING ZONE (TODO(TrialBot): check that a NECTAR fits the intake and lift) | One roller motor, a REV Core Hex (Control Hub) |
+| **Feeder** | Pushes the balls from the hopper into the launcher while the flywheels are fast enough | The lift: two plain servos moved together, one on each hub. Up = feed, down = hold |
+| **Launcher** | Two flywheels that launch POLLEN or NECTAR into the upward CELL | Two goBILDA 5202 motors with encoders, one on each hub, same target speed (28 ticks per turn) |
 | **HIVE camera** (optional) | Looks up at the AprilTags under the CELLS: which CELL it sees and where the robot is, to correct the position before launching | A USB webcam (the team's: Arducam OV9281, global shutter) |
 | **Object camera** (optional) | Recognises NECTAR (red, blue) and POLLEN (yellow) by colour | DFRobot HuskyLens, I2C |
 
 The hopper (where up to 4 balls wait) has no sensors, so the robot does not know how many balls it holds or their colours. A Storage mechanism with sensors is a future improvement.
 
-Limits (R503, R701): at most 8 motors and 8 servos, a Control Hub and at most one Expansion Hub. Today: 6 motors (4 drive, intake, launcher), so the Expansion Hub is needed, and 3 servos (windmill, 2 intake side wheels); `HardwareNames` keeps the count.
+Limits (R503, R701): at most 8 motors and 8 servos, a Control Hub and at most one Expansion Hub. The TrialBot: 7 motors (4 drive, intake, 2 launcher), so the Expansion Hub is needed, and 2 servos (the lift); `HardwareNames` keeps the count.
 
 ---
 
@@ -205,7 +205,7 @@ If something goes wrong inside a mechanism (for example a cable comes out), that
 
 | State machine | Uses | Job |
 | --- | --- | --- |
-| `LaunchStateMachine` | Feeder, Launcher | Spin up to the launch speed, then turn the windmill while the flywheel is fast enough, until the hopper is empty; wait a moment after a TIP |
+| `LaunchStateMachine` | Feeder, Launcher | Spin up to the launch speed, then raise the lift while the flywheels are fast enough, until the hopper is empty; wait a moment after a TIP |
 
 The intake needs no state machine: the operator turns it on and off.
 

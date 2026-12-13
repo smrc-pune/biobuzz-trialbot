@@ -115,7 +115,7 @@ teamcode/
       ControlsConfig.java     trigger threshold, hold times, rumble lengths, button list
       HealthConfig.java       limits for ALERTs (low battery, slow loop, heading jump) and Robot Check
       IntakeConfig.java       intake powers
-      FeederConfig.java       the windmill's powers (feed, unjam)
+      FeederConfig.java       the lift's positions (up, down)
       LauncherConfig.java     flywheel speed control, the launch speed, launch timing, aim offset
       CameraConfig.java       both cameras: the webcam's size, exposure, mount position; the CELL AprilTag
                               numbers; the HuskyLens's learned colour ids
@@ -135,9 +135,9 @@ teamcode/
       VisionSubsystem.java    owns HiveCamera and ObjectCamera, each optional (answers questions only)
     mechanisms/
       Mechanism.java          what every mechanism has in common (FAULTED safety)
-      Intake.java             the roller + 2 side wheels that pick up balls
-      Feeder.java             the windmill that pushes balls into the flywheel
-      Launcher.java           the flywheel: spins up to the one launch speed
+      Intake.java             the roller that picks up balls
+      Feeder.java             the lift (2 servos) that pushes balls into the flywheels
+      Launcher.java           the 2 flywheels: spin up to the one launch speed
       HiveCamera.java         USB webcam looking up at the CELL tags: where the robot is (answers only)
       ObjectCamera.java       HuskyLens: red NECTAR, blue NECTAR, POLLEN by colour (answers only)
     statemachines/
@@ -226,10 +226,10 @@ BioBuzzTeleOp.handleOperator()
  |     robot.shooter.launch()                           COMMAND (subsystems/ShooterSubsystem.java)
  |        launchStateMachine.start()                    the state machine: IDLE -> SPINNING_UP
  |-- robot.update()
- |     1. intake.update()       the roller and side wheels
+ |     1. intake.update()       the roller
  |     2. shooter.update()      first its state machine, then its mechanisms:
  |          launchStateMachine.update()   SPINNING_UP: launcher.spinUp()  (to LAUNCH_RPM)
- |                                        ... up to speed -> FEEDING: feeder.feed() (windmill turns)
+ |                                        ... up to speed -> FEEDING: feeder.feed() (lift up)
  |                                        ... too slow -> SPINNING_UP: feeder.hold(), then FEEDING again
  |                                        ... fed FEED_TOTAL_MS in total -> IDLE "hopper empty"
  |          feeder, launcher runUpdate()  the launcher reads its speed

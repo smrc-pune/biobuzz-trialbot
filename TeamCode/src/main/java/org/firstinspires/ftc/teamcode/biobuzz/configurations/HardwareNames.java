@@ -28,8 +28,9 @@ import com.qualcomm.robotcore.hardware.DcMotorSimple;
  * does not care which hub a device is on: names work across both hubs.
  *
  * WHERE THE NAMES COME FROM: the TrialBot's Robot Controller configuration
- * "DemoBotConfig" (read from the Control Hub on 2026-12-13). The directions come from
- * the old TrialBot code: TODO(TrialBot): check each one with Test: Parts.
+ * "DemoBotConfig" (read from the Control Hub on 2026-12-13). Every direction below comes
+ * from the old TrialBot code (git tag archive/student-code, TrialBotConstants.java).
+ * TODO(TrialBot): check each one with Test: Parts.
  *
  * SERVOS: the two lift servos are plain (positional) servos: in the Robot Controller app
  * they are "Servo". A continuous servo would be "Continuous Rotation Servo".
@@ -62,7 +63,7 @@ public class HardwareNames {
     public static final String MOTOR_DRIVE_LEFT_BACK = "LBMotor";        // Control Hub, motor port 2
     public static final String MOTOR_DRIVE_RIGHT_BACK = "RBMotor";       // Expansion Hub, motor port 1
 
-    // Left side reversed. Pedro reads these (pedro/Constants.java), and so
+    // Left side reversed (old TrialBot code). Pedro reads these (pedro/Constants.java), and so
     // does Robot Check: change a direction here, nowhere else.
     public static final boolean MOTOR_DRIVE_LEFT_FRONT_REVERSED = true;
     public static final boolean MOTOR_DRIVE_RIGHT_FRONT_REVERSED = false;
@@ -74,34 +75,24 @@ public class HardwareNames {
     public static final String PINPOINT = "PinPointOdometry";            // Control Hub, I2C bus 1
 
     // ==================== MECHANISMS ====================
-    // Intake: the roller that picks up the balls (a REV Core Hex motor)
+    // Intake: the roller that picks up the balls (a REV Core Hex motor). Reversed (old TrialBot code).
     public static final String MOTOR_INTAKE = "IntakeMotor";             // Control Hub, motor port 0
     public static final boolean MOTOR_INTAKE_REVERSED = true;
 
-    // Launcher: TWO flywheel motors (goBILDA 5202, with encoders), one on each hub.
-    // TODO(TrialBot): Launcher.java drives only MOTOR_LAUNCHER (the left one) so far.
+    // Launcher: TWO flywheel motors (goBILDA 5202, with encoders), one on each hub, driven
+    // together by Launcher.java. Left forward, right reversed (old TrialBot code).
     public static final String MOTOR_LAUNCHER = "LShooter";              // Control Hub, motor port 3
     public static final boolean MOTOR_LAUNCHER_REVERSED = false;
     public static final String MOTOR_LAUNCHER_RIGHT = "RShooter";        // Expansion Hub, motor port 2
     public static final boolean MOTOR_LAUNCHER_RIGHT_REVERSED = true;
 
-    // Lift: two plain servos, moved together (old code: down 0.0, up 0.5).
-    // TODO(TrialBot): no mechanism uses them yet; what the lift does decides its mechanism.
+    // Lift: two plain servos, moved together. It is the FEEDER: up pushes the balls into the
+    // flywheels (mechanisms/Feeder.java, positions in FeederConfig). Left reversed, right
+    // not (old TrialBot code).
     public static final String SERVO_LIFT_LEFT = "LeftLiftServo";        // Control Hub, servo port 0
     public static final boolean SERVO_LIFT_LEFT_REVERSED = true;
     public static final String SERVO_LIFT_RIGHT = "RightLiftServo";      // Expansion Hub, servo port 3
     public static final boolean SERVO_LIFT_RIGHT_REVERSED = false;
-
-    // NOT ON THE TRIALBOT: the BioBuzz robot's intake side wheels and windmill feeder.
-    // Intake.java and Feeder.java still ask for them, so TrialBot TeleOp and Auto stop at
-    // INIT until those mechanisms are changed. TODO(TrialBot): delete these then.
-    // Not in ALL_DEVICES, so Test: Parts and Robot Check do not look for them.
-    public static final String SERVO_INTAKE_LEFT = "FLservo";
-    public static final boolean SERVO_INTAKE_LEFT_REVERSED = true;
-    public static final String SERVO_INTAKE_RIGHT = "FRservo";
-    public static final boolean SERVO_INTAKE_RIGHT_REVERSED = false;
-    public static final String SERVO_FEEDER = "windmillservo";
-    public static final boolean SERVO_FEEDER_REVERSED = false;
 
     // Cameras: up to two, each OPTIONAL (docs/CAMERA_GUIDE.md). Each has a USE_ switch:
     //   false = the code never looks for it: every OpMode runs without it, and the checks show "off".
