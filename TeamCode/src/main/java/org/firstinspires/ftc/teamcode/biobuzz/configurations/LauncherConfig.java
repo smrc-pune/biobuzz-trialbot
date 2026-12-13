@@ -18,14 +18,15 @@ import com.acmerobotics.dashboard.config.Config;
  * THE TRIALBOT HAS TWO FLYWHEELS ("LShooter" and "RShooter"). Both get the same speed and the
  * same PIDF numbers below, and "RPM" is the average of the two (mechanisms/Launcher.java).
  *
- * STARTING NUMBERS: these are still the BioBuzz robot's (one bare motor, 96 mm wheel):
- * 2680 RPM, feed above 2570 RPM, PIDF 40 / 0 / 0 / 12.5. They are only a starting point.
- * What the old TrialBot code tells us:
- *   - 28 ticks per turn for both shooter motors (the same as here).
- *   - It had NO fixed launch speed: the driver changed it in steps of 60 RPM, up to 4500 RPM.
- *   - It did NOT set its own PIDF (that line was switched off), so the motors used the
- *     SDK's built-in numbers.
- * So nothing here has been tuned on the TrialBot yet.
+ * STARTING NUMBERS: they are only a starting point. Nothing here is tuned on the TrialBot yet.
+ *   - LAUNCH_RPM 4500 comes from the old TrialBot code. It had NO fixed launch speed: the
+ *     driver changed it in steps of 60 RPM, from 0 up to 4500. So 4500 is the TOP of that
+ *     range, not a tuned speed. If the balls fly too far, lower it.
+ *   - MIN_FEED_RPM is 100 below it (4400).
+ *   - 28 ticks per turn for both shooter motors, the same as the old code.
+ *   - The PIDF numbers (40 / 0 / 0 / 12.5) are still the BioBuzz robot's. The old code did
+ *     NOT set its own PIDF (that line was switched off), so its motors used the SDK's
+ *     built-in numbers.
  *
  * Live edits in FTC Dashboard are LOST when the app restarts; type good values back in here.
  */
@@ -41,8 +42,8 @@ public class LauncherConfig {
     public static double SPEED_TOLERANCE_RPM = 100;   // "up to speed" when the average is this close to the target
 
     // ---- The launch speed (see above) ----
-    public static double LAUNCH_RPM = 2680;           // the ONE launch speed, tuned from our launch spot
-    public static double MIN_FEED_RPM = 2570;         // the lift is up only while the flywheels are at least this fast.
+    public static double LAUNCH_RPM = 4500;           // the ONE launch speed, tuned from our launch spot (old code's top speed)
+    public static double MIN_FEED_RPM = 4400;         // the lift is up only while the flywheels are at least this fast.
                                                       // Change it with LAUNCH_RPM: about 100 below it
 
     // ---- Launching (LaunchStateMachine) ----
