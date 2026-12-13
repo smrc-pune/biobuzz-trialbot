@@ -35,7 +35,11 @@ framework's name). Sections that describe the BioBuzz robot's history (the Requi
 change log, `DESIGN-REVIEW.md` section 14, the Releases table) are kept as they are.
 
 The old student TrialBot code (built on Pedro's `ivy` library) is not used. It is kept
-under the git tag `archive/student-code`, if anyone wants to look at it.
+under the git tag `archive/student-code`, if anyone wants to look at it:
+[the whole archive](https://github.com/smrc-pune/biobuzz-trialbot/tree/archive/student-code), or
+[its robot code](https://github.com/smrc-pune/biobuzz-trialbot/tree/archive/student-code/trialbot/mechanisms)
+(`TrialBotConstants.java` has the old names, directions and Pedro numbers). To read one file in a clone:
+`git show archive/student-code:trialbot/mechanisms/TrialBotConstants.java`.
 
 ## Rules while both repositories exist
 
