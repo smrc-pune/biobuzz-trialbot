@@ -36,29 +36,29 @@ import org.firstinspires.ftc.teamcode.biobuzz.helpers.MatchLogger;
  */
 public class Launcher extends Mechanism {
 
-    private final DcMotorEx flywheel;        // left, MOTOR_LAUNCHER
-    private final DcMotorEx flywheelRight;   // right, MOTOR_LAUNCHER_RIGHT
+    private final DcMotorEx flywheelLeft;    // MOTOR_LAUNCHER_LEFT
+    private final DcMotorEx flywheelRight;   // MOTOR_LAUNCHER_RIGHT
     // What we were asked for. update() looks the speed up in LauncherConfig EVERY loop, so a
     // speed changed in the Dashboard is used at once.
     private boolean launchSpeedWanted = false;
     private boolean idleSpeedWanted = false;
     private double targetRpm = 0;
     private double rpm = 0;                // average of both, measured in update(), once per loop
-    private double leftRpm = 0;
-    private double rightRpm = 0;
+    private double rpmLeft = 0;
+    private double rpmRight = 0;
     private double appliedTicksPerSecond = -1;   // the speed last sent to the motor
     private double appliedP = -1, appliedI = -1, appliedD = -1, appliedF = -1;
 
     public Launcher(HardwareMap hardwareMap) {
         super("launcher");
-        flywheel = hardwareMap.get(DcMotorEx.class, HardwareNames.MOTOR_LAUNCHER);
-        if (HardwareNames.MOTOR_LAUNCHER_REVERSED) {
-            flywheel.setDirection(DcMotor.Direction.REVERSE);
+        flywheelLeft = hardwareMap.get(DcMotorEx.class, HardwareNames.MOTOR_LAUNCHER_LEFT);
+        if (HardwareNames.MOTOR_LAUNCHER_LEFT_REVERSED) {
+            flywheelLeft.setDirection(DcMotor.Direction.REVERSE);
         } else {
-            flywheel.setDirection(DcMotor.Direction.FORWARD);
+            flywheelLeft.setDirection(DcMotor.Direction.FORWARD);
         }
-        flywheel.setMode(DcMotor.RunMode.RUN_USING_ENCODER);   // a setting, not a movement
-        flywheel.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);   // coast down, don't brake
+        flywheelLeft.setMode(DcMotor.RunMode.RUN_USING_ENCODER);   // a setting, not a movement
+        flywheelLeft.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);   // coast down, don't brake
         flywheelRight = hardwareMap.get(DcMotorEx.class, HardwareNames.MOTOR_LAUNCHER_RIGHT);
         if (HardwareNames.MOTOR_LAUNCHER_RIGHT_REVERSED) {
             flywheelRight.setDirection(DcMotor.Direction.REVERSE);
@@ -125,7 +125,7 @@ public class Launcher extends Mechanism {
             return;
         }
         appliedTicksPerSecond = ticksPerSecond;
-        flywheel.setVelocity(ticksPerSecond);
+        flywheelLeft.setVelocity(ticksPerSecond);
         flywheelRight.setVelocity(ticksPerSecond);
     }
 
@@ -139,16 +139,16 @@ public class Launcher extends Mechanism {
         appliedI = LauncherConfig.SPEED_I;
         appliedD = LauncherConfig.SPEED_D;
         appliedF = LauncherConfig.SPEED_F;
-        flywheel.setVelocityPIDFCoefficients(appliedP, appliedI, appliedD, appliedF);
+        flywheelLeft.setVelocityPIDFCoefficients(appliedP, appliedI, appliedD, appliedF);
         flywheelRight.setVelocityPIDFCoefficients(appliedP, appliedI, appliedD, appliedF);
     }
 
     // ---- Filled in for Mechanism ----
     @Override
     protected void update() {
-        leftRpm = flywheel.getVelocity() * 60.0 / LauncherConfig.TICKS_PER_REV;
-        rightRpm = flywheelRight.getVelocity() * 60.0 / LauncherConfig.TICKS_PER_REV;
-        rpm = (leftRpm + rightRpm) / 2.0;
+        rpmLeft = flywheelLeft.getVelocity() * 60.0 / LauncherConfig.TICKS_PER_REV;
+        rpmRight = flywheelRight.getVelocity() * 60.0 / LauncherConfig.TICKS_PER_REV;
+        rpm = (rpmLeft + rpmRight) / 2.0;
         applySpeedControl();
         applySpeed();   // a new LAUNCH_RPM, IDLE_RPM or TICKS_PER_REV from the Dashboard
     }
@@ -159,7 +159,7 @@ public class Launcher extends Mechanism {
         idleSpeedWanted = false;
         targetRpm = 0;
         appliedTicksPerSecond = -1;   // so the next spinUp() is sent again
-        flywheel.setPower(0);
+        flywheelLeft.setPower(0);
         flywheelRight.setPower(0);
     }
 
@@ -170,9 +170,9 @@ public class Launcher extends Mechanism {
             ready = "  READY";
         }
         t.addData("Launcher", String.format("%.0f / %.0f RPM (left %.0f, right %.0f)",
-                rpm, targetRpm, leftRpm, rightRpm) + ready);
+                rpm, targetRpm, rpmLeft, rpmRight) + ready);
         if (TelemetryConfig.DETAILS) {
-            PIDFCoefficients pidf = flywheel.getPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER);
+            PIDFCoefficients pidf = flywheelLeft.getPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER);
             t.addData("Launcher PIDF", String.format("%.1f %.1f %.1f %.1f", pidf.p, pidf.i, pidf.d, pidf.f));
         }
     }
@@ -180,8 +180,8 @@ public class Launcher extends Mechanism {
     @Override
     protected void addLogValues() {
         MatchLogger.value("launcher_rpm", rpm);
-        MatchLogger.value("launcher_left_rpm", leftRpm);
-        MatchLogger.value("launcher_right_rpm", rightRpm);
+        MatchLogger.value("launcher_rpm_left", rpmLeft);
+        MatchLogger.value("launcher_rpm_right", rpmRight);
         MatchLogger.value("launcher_target_rpm", targetRpm);
     }
 

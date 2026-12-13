@@ -17,8 +17,8 @@ import com.acmerobotics.dashboard.config.Config;
  */
 @Config
 public class FeederConfig {
-    public static double LEFT_DOWN_POSITION = 0.0;    // lift down: balls stay in the hopper
-    public static double RIGHT_DOWN_POSITION = 0.0;
-    public static double LEFT_UP_POSITION = 0.5;      // lift up: balls go into the flywheels
-    public static double RIGHT_UP_POSITION = 0.5;
+    public static double DOWN_POSITION_LEFT = 0.0;    // lift down: balls stay in the hopper
+    public static double DOWN_POSITION_RIGHT = 0.0;
+    public static double UP_POSITION_LEFT = 0.5;      // lift up: balls go into the flywheels
+    public static double UP_POSITION_RIGHT = 0.5;
 }

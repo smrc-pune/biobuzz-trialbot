@@ -47,7 +47,7 @@ public class FeederTest extends OpMode {
     @Override
     public void loop() {
         boolean feed = pad.isAHeld();
-        boolean pressedOnce = feed || feeder.isFeeding() || feeder.getLeftPosition() >= 0;
+        boolean pressedOnce = feed || feeder.isFeeding() || feeder.getPositionLeft() >= 0;
 
         if (feed) {
             feeder.feed();
@@ -59,7 +59,7 @@ public class FeederTest extends OpMode {
         t.addLine("A (hold) = lift UP (feed)   let go = lift DOWN (hold)");
         t.addData("isFeeding()", feeder.isFeeding());
         t.addData("Positions (left / right)", String.format("%.2f / %.2f",
-                feeder.getLeftPosition(), feeder.getRightPosition()));
+                feeder.getPositionLeft(), feeder.getPositionRight()));
         t.addData("isFaulted()", feeder.isFaulted());
         feeder.addTelemetry(t);
         t.update();

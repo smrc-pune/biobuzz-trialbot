@@ -32,28 +32,28 @@ import org.firstinspires.ftc.teamcode.biobuzz.helpers.MatchLogger;
  */
 public class Feeder extends Mechanism {
 
-    private final Servo leftLift;
-    private final Servo rightLift;
+    private final Servo liftLeft;
+    private final Servo liftRight;
     // What we were asked to do. update() looks the positions up in FeederConfig EVERY loop,
     // so a position changed in the Dashboard is used at once.
     private boolean feeding = false;
     private boolean moved = false;           // false until the first feed() or hold()
-    private double leftPosition = -1;        // what we sent; kept so the log never reads hardware
-    private double rightPosition = -1;
+    private double positionLeft = -1;        // what we sent; kept so the log never reads hardware
+    private double positionRight = -1;
 
     public Feeder(HardwareMap hardwareMap) {
         super("feeder");
-        leftLift = hardwareMap.get(Servo.class, HardwareNames.SERVO_LIFT_LEFT);
+        liftLeft = hardwareMap.get(Servo.class, HardwareNames.SERVO_LIFT_LEFT);
         if (HardwareNames.SERVO_LIFT_LEFT_REVERSED) {
-            leftLift.setDirection(Servo.Direction.REVERSE);
+            liftLeft.setDirection(Servo.Direction.REVERSE);
         } else {
-            leftLift.setDirection(Servo.Direction.FORWARD);
+            liftLeft.setDirection(Servo.Direction.FORWARD);
         }
-        rightLift = hardwareMap.get(Servo.class, HardwareNames.SERVO_LIFT_RIGHT);
+        liftRight = hardwareMap.get(Servo.class, HardwareNames.SERVO_LIFT_RIGHT);
         if (HardwareNames.SERVO_LIFT_RIGHT_REVERSED) {
-            rightLift.setDirection(Servo.Direction.REVERSE);
+            liftRight.setDirection(Servo.Direction.REVERSE);
         } else {
-            rightLift.setDirection(Servo.Direction.FORWARD);
+            liftRight.setDirection(Servo.Direction.FORWARD);
         }
         // Nothing moves here: robots must stay still during INIT (rule G304.H).
     }
@@ -76,12 +76,12 @@ public class Feeder extends Mechanism {
         return feeding;
     }
 
-    public double getLeftPosition() {
-        return leftPosition;
+    public double getPositionLeft() {
+        return positionLeft;
     }
 
-    public double getRightPosition() {
-        return rightPosition;
+    public double getPositionRight() {
+        return positionRight;
     }
 
     /** Look up the positions for what we were asked to do in FeederConfig, and send them. */
@@ -90,9 +90,9 @@ public class Feeder extends Mechanism {
             return;   // not asked yet: keep still
         }
         if (feeding) {
-            setPositions(FeederConfig.LEFT_UP_POSITION, FeederConfig.RIGHT_UP_POSITION);
+            setPositions(FeederConfig.UP_POSITION_LEFT, FeederConfig.UP_POSITION_RIGHT);
         } else {
-            setPositions(FeederConfig.LEFT_DOWN_POSITION, FeederConfig.RIGHT_DOWN_POSITION);
+            setPositions(FeederConfig.DOWN_POSITION_LEFT, FeederConfig.DOWN_POSITION_RIGHT);
         }
     }
 
@@ -100,7 +100,7 @@ public class Feeder extends Mechanism {
         if (isFaulted()) {
             return;
         }
-        if (newLeft == leftPosition && newRight == rightPosition) {
+        if (newLeft == positionLeft && newRight == positionRight) {
             return;   // a servo command is a hub write: only send changes
         }
         String where = "down";
@@ -108,10 +108,10 @@ public class Feeder extends Mechanism {
             where = "up";
         }
         MatchLogger.event("FEEDER", String.format("lift %s (%.2f / %.2f)", where, newLeft, newRight));
-        leftPosition = newLeft;
-        rightPosition = newRight;
-        leftLift.setPosition(leftPosition);
-        rightLift.setPosition(rightPosition);
+        positionLeft = newLeft;
+        positionRight = newRight;
+        liftLeft.setPosition(positionLeft);
+        liftRight.setPosition(positionRight);
     }
 
     // ---- Filled in for Mechanism ----
@@ -139,13 +139,13 @@ public class Feeder extends Mechanism {
             what = "not moved yet";
         }
         t.addData("Feeder", "lift " + what
-                + String.format("  (left %.2f, right %.2f)", leftPosition, rightPosition));
+                + String.format("  (left %.2f, right %.2f)", positionLeft, positionRight));
     }
 
     @Override
     protected void addLogValues() {
-        MatchLogger.value("feeder_left_position", leftPosition);
-        MatchLogger.value("feeder_right_position", rightPosition);
+        MatchLogger.value("feeder_position_left", positionLeft);
+        MatchLogger.value("feeder_position_right", positionRight);
     }
 
     @Override

@@ -81,8 +81,8 @@ public class HardwareNames {
 
     // Launcher: TWO flywheel motors (goBILDA 5202, with encoders), one on each hub, driven
     // together by Launcher.java. Left forward, right reversed (old TrialBot code).
-    public static final String MOTOR_LAUNCHER = "LShooter";              // Control Hub, motor port 3
-    public static final boolean MOTOR_LAUNCHER_REVERSED = false;
+    public static final String MOTOR_LAUNCHER_LEFT = "LShooter";         // Control Hub, motor port 3
+    public static final boolean MOTOR_LAUNCHER_LEFT_REVERSED = false;
     public static final String MOTOR_LAUNCHER_RIGHT = "RShooter";        // Expansion Hub, motor port 2
     public static final boolean MOTOR_LAUNCHER_RIGHT_REVERSED = true;
 
@@ -121,7 +121,7 @@ public class HardwareNames {
             MOTOR_DRIVE_RIGHT_BACK,
             PINPOINT,
             MOTOR_INTAKE,
-            MOTOR_LAUNCHER,
+            MOTOR_LAUNCHER_LEFT,
             MOTOR_LAUNCHER_RIGHT,
             SERVO_LIFT_LEFT,
             SERVO_LIFT_RIGHT,

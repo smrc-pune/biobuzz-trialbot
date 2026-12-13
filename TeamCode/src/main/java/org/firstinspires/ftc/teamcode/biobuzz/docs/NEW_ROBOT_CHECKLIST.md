@@ -218,7 +218,7 @@ is done, delete the TODO line it answers.
 | File | The TODO | Step |
 | --- | --- | --- |
 | `configurations/HardwareNames.java` | names, ports, directions, the localizer | 1, 4, 6 (kit Stage 1) |
-| `configurations/FeederConfig.java`, `mechanisms/Feeder.java` | lift positions (`LEFT_/RIGHT_UP_POSITION`, `LEFT_/RIGHT_DOWN_POSITION`) | 4, 8 |
+| `configurations/FeederConfig.java`, `mechanisms/Feeder.java` | lift positions (`UP_POSITION_LEFT` / `_RIGHT`, `DOWN_POSITION_LEFT` / `_RIGHT`) | 4, 8 |
 | `configurations/LauncherConfig.java` | the launch speed (`LAUNCH_RPM`) | 8 |
 | `configurations/CameraConfig.java`, `HardwareNames` (`USE_*`), `res/xml/teamwebcamcalibrations.xml` | the webcam's size, mount position, calibration, exposure; the HuskyLens's colour ids; switching each camera on | 9 |
 | `configurations/FieldConfig.java` (`CELL_*`) | the CELL places and directions, measured on a real field (the HIVE camera needs them) | 9, 11 |

@@ -13,7 +13,7 @@ into its file and commit it (see "Mechanism tuning" below).
 | --- | --- | --- | --- | --- |
 | 1 | Every device name, and each motor's and continuous servo's `..._REVERSED` | `HardwareNames` | Names exactly as in the Robot Controller configuration. Then **Test: Parts**, one device at a time (`NEW_ROBOT_CHECKLIST.md`, steps 1–4). These are `final`: change the file and deploy, not the Dashboard | No device MISSING; stick up moves each mechanism "forward" |
 | 2 | `COLLECT_POWER`, `REVERSE_POWER` | `IntakeConfig` | **Test: Intake** | Pulls a ball in every time without jamming; spits it out |
-| 3 | `LEFT_UP_POSITION`, `RIGHT_UP_POSITION`, `LEFT_DOWN_POSITION`, `RIGHT_DOWN_POSITION` | `FeederConfig` | **Test: Feeder** (hold A) | UP pushes each ball fully into the flywheels; DOWN holds them; no servo pushes into a hard stop |
+| 3 | `UP_POSITION_LEFT`, `UP_POSITION_RIGHT`, `DOWN_POSITION_LEFT`, `DOWN_POSITION_RIGHT` | `FeederConfig` | **Test: Feeder** (hold A) | UP pushes each ball fully into the flywheels; DOWN holds them; no servo pushes into a hard stop |
 | 4 | `LAUNCH_SPOT_X_IN`, `LAUNCH_SPOT_Y_IN` | `FieldConfig` | Pick a spot with a clear view of the HIVE and measure it (`AUTO_GUIDE.md`, "Measuring a pose") | You can put the robot back on it every time (mark it with tape) |
 | 5 | `LAUNCH_RPM`, then `FEED_TOTAL_MS` | `LauncherConfig` | **Test: Launch**, robot on the launch spot facing the CELL. Short: +100; long: −100 (move `MIN_FEED_RPM` with it). Then `FEED_TOTAL_MS`: just long enough to empty a full hopper. First a mentor makes the flywheel reach its speed (`SPEED_F`, `SPEED_P` in **Test: Launcher**) | All 4 balls land in the CELL |
 | 6 | Only for the cameras you fit: the webcam's `WEBCAM_*` numbers and `WEBCAM_CALIBRATED`; the HuskyLens's `RED_NECTAR_ID`, `BLUE_NECTAR_ID`, `POLLEN_ID` | `CameraConfig` | `CAMERA_GUIDE.md`, then **Test: HIVE Camera** / **Test: Object Camera** | "On the field" within 2 in of the real spot; each ball colour seen as itself |
@@ -83,7 +83,7 @@ git with the date and the field type** (for example "launch speed, home field, 2
 | What | Test OpMode | Numbers | Good |
 | --- | --- | --- | --- |
 | Intake power | Test: Intake | `IntakeConfig.COLLECT_POWER`, `REVERSE_POWER` | Pulls a ball in reliably, without jamming |
-| Feeder (lift) positions | Test: Feeder | `FeederConfig.LEFT_/RIGHT_UP_POSITION`, `LEFT_/RIGHT_DOWN_POSITION` | Up pushes each ball fully into the flywheels; down holds them |
+| Feeder (lift) positions | Test: Feeder | `FeederConfig.UP_POSITION_LEFT` / `_RIGHT`, `DOWN_POSITION_LEFT` / `_RIGHT` | Up pushes each ball fully into the flywheels; down holds them |
 | Flywheel speed control | Test: Launcher (Graph view: `launcher_rpm`, `launcher_target_rpm`) | `LauncherConfig.SPEED_F` first (about right with P = 0), then `SPEED_P`; check `TICKS_PER_REV` | Reaches the target within 1 s, little overshoot, recovers quickly after a ball |
 | Launch speed | Test: Launch, robot on our launch spot (`FieldConfig.LAUNCH_SPOT`) facing the CELL. Short: raise it 100 at a time; long: lower it | `LauncherConfig.LAUNCH_RPM` | All 4 balls land in the CELL from the launch spot |
 | Launch timing | Test: Launch | `FEED_TOTAL_MS`, `MIN_FEED_RPM`, `SPIN_UP_TIMEOUT_MS` | A full hopper (4 balls) empties, none short, the lift comes down soon after the last ball |
