@@ -40,7 +40,7 @@ import org.firstinspires.ftc.teamcode.biobuzz.helpers.StateTimer;
  * TO ADD A STEP: a Step value, a "case" (first loop, done, timeout), a timeout in AutoConfig,
  * and the step table in docs/LLD.md (section 9.2). docs/AUTO_GUIDE.md explains more.
  */
-@Autonomous(name = "BioBuzz Auto", group = "BioBuzz", preselectTeleOp = "BioBuzz TeleOp")
+@Autonomous(name = "TrialBot Auto", group = "TrialBot", preselectTeleOp = "TrialBot TeleOp")
 public class BioBuzzAuto extends OpMode {
 
     // ==================== 1. STEPS ====================

@@ -60,7 +60,7 @@ import org.firstinspires.ftc.teamcode.biobuzz.helpers.PoseMemory;
  * Was the subsystem method called? Did telemetry show a WARNING (the command was refused)?
  */
 // @TeleOp puts this program on the Driver Station's TeleOp list, under this name and group.
-@TeleOp(name = "BioBuzz TeleOp", group = "BioBuzz")
+@TeleOp(name = "TrialBot TeleOp", group = "TrialBot")
 // "extends OpMode" means: this class IS an OpMode. The FTC SDK will call its init(), loop(), ...
 public class BioBuzzTeleOp extends OpMode {
 

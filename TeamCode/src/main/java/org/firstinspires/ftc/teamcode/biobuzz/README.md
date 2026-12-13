@@ -1,5 +1,9 @@
 # BioBuzz Robot Code – Start Here
 
+> **This is the TrialBot repository.** It runs the BioBuzz code on our TrialBot. What is
+> different here, and how BioBuzz changes come in: [`TRIALBOT.md`](../../../../../../../../../TRIALBOT.md)
+> at the top of the repository. The match OpModes are **TrialBot TeleOp** and **TrialBot Auto**.
+
 This guide explains how the BioBuzz code is organised and how one loop of the robot
 flows through it. Read it before you open any Java file. You do not need to know Java
 yet: every file starts with a comment that says what it does in plain English.
@@ -170,8 +174,8 @@ roller = hardwareMap.get(DcMotorEx.class, HardwareNames.MOTOR_INTAKE);
 ```
 
 The comment next to each name in `HardwareNames.java` says which hub and port it uses,
-so that file is also our wiring sheet. Our robot is the goBILDA StarterBot, so we use
-goBILDA's names (`left_front_drive`, `intake`, `windmillServo`, ...). The windmill and
+so that file is also our wiring sheet. TODO(TrialBot): the names in it are still the
+BioBuzz robot's; replace them with the TrialBot's (see `TRIALBOT.md`). The windmill and
 the two intake side wheels are **continuous** servos: in the Robot Controller app,
 configure them as "Continuous Rotation Servo".
 
@@ -273,7 +277,7 @@ own front. Used only when the driver presses X, or when the heading can't be tru
 | --- | --- |
 | **S1 Manual** | The driver, with the sticks |
 | **S2 Assisted** | The driver, plus A and B: the robot drives itself to a fixed place. **Any stick takes the robot back** |
-| S3 Autonomous | The robot, in BioBuzz Auto (section 6a) |
+| S3 Autonomous | The robot, in TrialBot Auto (section 6a) |
 
 S2 needs to know where the robot is. After Autonomous it does. If Autonomous did not run,
 TeleOp starts as **S1 only** (the header says so). To turn the assists on: drive into our
@@ -429,7 +433,7 @@ break it.
 | `LogSummary` | Reads one log file and sums it up (for Log Viewer) |
 | `FieldCheckHelper` | What every Field Check shares: PASS / WARN / FAIL grades, results kept for the Summary, FIELDCHECK events in the log |
 
-**The match log.** Every run of BioBuzz TeleOp writes a file to
+**The match log.** Every run of TrialBot TeleOp writes a file to
 `/sdcard/FIRST/data/biobuzz-logs/` on the Control Hub, named by time, OpMode and alliance,
 for example `2026-10-18_14-32-05_BioBuzzTeleOp_RED.csv`. It has 20 DATA rows a second
 (pose, heading, battery, loop time, sticks, Pinpoint status, ...) and an EVENT row for
@@ -496,7 +500,7 @@ true only on the one loop when the button goes from up to down. Read each button
 > **The robot is built? Start with `docs/NEW_ROBOT_CHECKLIST.md`.** It goes step by step
 > from the wiring list to a match-ready robot, and says which step clears each `TODO(BioBuzz)`.
 >
-> **Also:** BioBuzz TeleOp (and every OpMode that builds `Robot`) now needs EVERY device
+> **Also:** TrialBot TeleOp (and every OpMode that builds `Robot`) now needs EVERY device
 > in `HardwareNames`, including the mechanisms. A missing one stops INIT
 > with "Unable to find a hardware device...". The cameras are the exception: each has an
 > on/off switch, and a missing one is only FAULTED (`docs/CAMERA_GUIDE.md`). Until the mechanisms are built and in the
@@ -662,5 +666,5 @@ variables that `build.common.gradle` reads), but then:
 - every laptop that deploys needs the key file and the variables;
 - the key file must never go into git.
 
-**Check after installing:** the Driver Station connects, BioBuzz TeleOp and BioBuzz Auto
+**Check after installing:** the Driver Station connects, TrialBot TeleOp and TrialBot Auto
 are in the lists, and **Robot Check** ends with READY FOR MATCH.

@@ -1,23 +1,19 @@
-# BioBuzz – our robot code for FTC BIOBUZZ (2026–27)
+# TrialBot – the BioBuzz code on our TrialBot (FTC BIOBUZZ 2026–27)
 
-The code for our *FIRST* Tech Challenge robot in the BIOBUZZ season. It is built on the
+This repository runs our BioBuzz robot code on the **TrialBot**. It is a copy of
+[smrc-pune/biobuzz](https://github.com/smrc-pune/biobuzz), built on the
 [FTC SDK 12.0](https://github.com/FIRST-Tech-Challenge/FtcRobotController) and the
-[Pedro Pathing 3.0.2 Quickstart](https://github.com/Pedro-Pathing/Quickstart), and written so
-that students who are new to Java can read it, change it and own it.
+[Pedro Pathing 3.0.2 Quickstart](https://github.com/Pedro-Pathing/Quickstart). Clone it, open it in
+Android Studio and build: everything it needs is in here.
 
-> **Status: `v0.3.5`, first tests on the robot.** The code is written for our robot, the goBILDA
-> StarterBot with mecanum wheels, with the device names from our Driver Station configuration.
-> Pedro's drive numbers from the first calibration are in `pedro/Constants.java`; the drive
-> tests are next. **Test: Launcher** runs on the robot, and numbers changed in FTC Dashboard's
-> Configuration panel are used at once. New in `v0.3`: two optional cameras (a USB webcam that
-> corrects the robot's position from the CELL tags, and the HuskyLens for ball colours), both
-> switched off until fitted ([camera guide](../TeamCode/src/main/java/org/firstinspires/ftc/teamcode/biobuzz/docs/CAMERA_GUIDE.md)).
-> The Field Checks are hidden from the Driver Station for now. `v0.3.1`: Pedro reads the drive
-> motor names and directions from `HardwareNames`, so each is changed in one place. `v0.3.2`: the
-> intake directions as checked on the robot. `v0.3.3`: one test per camera (Test: HIVE Camera,
-> Test: Object Camera). `v0.3.4`: the webcam picture size is 640 x 480.
-> `v0.3.5`: the latest Pedro Quickstart tuners (pod offsets measured automatically).
-> Field places and most speeds are still first guesses, marked `TODO(BioBuzz)` in the code.
+> **Read [`TRIALBOT.md`](../TRIALBOT.md) first.** It says what is different from BioBuzz, which
+> files hold the TrialBot's own values, and how BioBuzz changes are brought in.
+
+> **Status: set-up, not run on the TrialBot yet.** The code is BioBuzz `v0.3.5`. The match
+> OpModes are **TrialBot TeleOp** and **TrialBot Auto**. The device names, directions and Pedro
+> drive numbers are still the BioBuzz robot's, marked `TODO(TrialBot)`: **do not run a driving
+> OpMode on the TrialBot** until `HardwareNames` has its names and the drive is tuned
+> ([`TRIALBOT.md`](../TRIALBOT.md), "Next steps").
 
 ## Start here
 
@@ -41,7 +37,7 @@ TeamCode/src/main/java/org/firstinspires/ftc/teamcode/
   biobuzz/          OUR CODE: everything we write is in here
     README.md         the student guide: start here
     docs/             the guides
-    teleop/  auto/    the match OpModes: BioBuzz TeleOp, BioBuzz Auto
+    teleop/  auto/    the match OpModes: TrialBot TeleOp, TrialBot Auto
     subsystems/       intake, shooter, vision: what OpModes ask the robot to do
     mechanisms/       one class per group of motors and servos
     configurations/   every number and device name (tuned live in FTC Dashboard)

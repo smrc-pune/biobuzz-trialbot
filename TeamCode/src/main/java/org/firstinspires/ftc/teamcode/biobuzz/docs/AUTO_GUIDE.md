@@ -43,7 +43,7 @@ y → 144 − y, heading + 180°. You never write BLUE numbers.
    in inches. Tile seams are every 24 in: count tiles, then measure the rest.
 3. Heading: 0° = facing the blue wall, 90° = facing the far wall, 180° = facing our wall.
 4. Type the numbers into `FieldConfig` (for example `START_NEAR_GARDEN_X_IN`). Or check
-   with the Dashboard: drive there in BioBuzz TeleOp after Auto and read the pose line.
+   with the Dashboard: drive there in TrialBot TeleOp after Auto and read the pose line.
 
 TODO(BioBuzz): every place in `FieldConfig` is a first guess from the field picture.
 
@@ -68,9 +68,9 @@ the wall, our side, not in the LOADING ZONE. 2. A value in `AutoConfig.Start`. 3
 
 ## Testing safely
 
-1. **On blocks** (wheels off the floor): run BioBuzz Auto. Watch the Step line and the
+1. **On blocks** (wheels off the floor): run TrialBot Auto. Watch the Step line and the
    Dashboard field: the robot drawing should follow the path.
 2. On the floor, at slow speed: lower `maxPathSpeed` in `pedro/Constants.java` while testing
    (Pedro's speed limit for paths), then put it back.
 3. Check the log: every step change is a `CHANGE:Auto` event; no `TIMEOUT` lines.
-4. At the end of Auto, start BioBuzz TeleOp: it should say "Pose from auto ... S2 ready".
+4. At the end of Auto, start TrialBot TeleOp: it should say "Pose from auto ... S2 ready".

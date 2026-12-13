@@ -18,7 +18,7 @@ import org.firstinspires.ftc.teamcode.biobuzz.helpers.MatchLogger;
  * Intake.java  -  the roller and side wheels that pick up the balls.          ROLE: mechanism
  * PATTERN: Adapter (game words for three devices) + Template Method (fills in Mechanism's hooks).
  *
- * THE HARDWARE (goBILDA StarterBot): a roller motor turning 7 grip wheels on one shaft,
+ * THE HARDWARE: a roller motor turning 7 grip wheels on one shaft,
  * and two continuous servos at the front corners, each turning a flat side wheel that
  * pulls balls toward the middle. All three always run together: collect, reverse, stop.
  *

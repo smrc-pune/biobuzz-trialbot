@@ -15,8 +15,8 @@ import com.acmerobotics.dashboard.config.Config;
  * A speed that changes with the distance to the CELL is a future improvement (docs/LLD.md, section 14).
  * TODO(BioBuzz): tune LAUNCH_RPM with "Test: Launch" from the launch spot.
  *
- * STARTING NUMBERS: from goBILDA's example code for the StarterBot (1:1 bare motor, 96 mm
- * wheel): 1250 ticks/s = about 2680 RPM, feed above 1200 ticks/s = about 2570 RPM,
+ * STARTING NUMBERS: for a 1:1 bare motor and a 96 mm wheel: 1250 ticks/s = about 2680 RPM,
+ * feed above 1200 ticks/s = about 2570 RPM,
  * PIDF 40 / 0 / 0 / 12.5 (docs/DESIGN-REVIEW.md, section 14, H6).
  *
  * Live edits in FTC Dashboard are LOST when the app restarts; type good values back in here.

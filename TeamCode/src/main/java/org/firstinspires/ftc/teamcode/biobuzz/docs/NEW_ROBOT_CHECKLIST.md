@@ -44,8 +44,6 @@ Open `configurations/HardwareNames.java`. It is the wiring sheet.
       **HuskyLens** named `objectCamera` (both optional, `CAMERA_GUIDE.md`). The windmill and both intake side-wheel servos as
       **Continuous Rotation Servo** (they are set to continuous mode with the goBILDA servo
       programmer before they are mounted).
-- [ ] Optional first check: goBILDA's example TeleOp for the StarterBot uses the same names,
-      so it runs on this configuration (`docs/DESIGN-REVIEW.md`, section 14).
 - [ ] Save, and make it the **active** configuration.
 
 **Done when:** the Driver Station shows `BioBuzz` as the active configuration.
@@ -53,7 +51,7 @@ Open `configurations/HardwareNames.java`. It is the wiring sheet.
 ## Step 3 – Put the code on the robot
 
 - [ ] Deploy (`GETTING_STARTED.md`, section 3): Wi-Fi or USB, pick "REV Control Hub", **Run**.
-- [ ] The Driver Station connects, and the lists show BioBuzz TeleOp, the Tests and the
+- [ ] The Driver Station connects, and the lists show TrialBot TeleOp, the Tests and the
       Field Checks.
 
 **Done when:** you can pick an OpMode on the Driver Station.
@@ -70,7 +68,7 @@ Run **Test: Parts** (group "Tests"). D-pad up/down picks a device; only that one
       The side wheels pull a ball IN, the windmill pushes a ball TOWARD the flywheel. If not,
       flip its `..._REVERSED` value. A servo listed as plain "servo" that spins nonstop is
       configured wrong: make it a Continuous Rotation Servo (step 2).
-- [ ] Each plain servo (none on the StarterBot today): move it SLOWLY with the right stick. Write down the positions where it is
+- [ ] Each plain servo: move it SLOWLY with the right stick. Write down the positions where it is
       safe; do not push it into a hard stop.
 
 **Done when:** every device moves the right way and none is missing.
@@ -156,7 +154,7 @@ under our upward CELL, and Test: Object Camera shows each ball colour as itself.
 
 ## Step 10 – The buttons
 
-- [ ] Drive team tries **BioBuzz TeleOp**. Agree on the gamepad 2 map; change it in
+- [ ] Drive team tries **TrialBot TeleOp**. Agree on the gamepad 2 map; change it in
       `teleop/BioBuzzTeleOp.java` (`handleOperator()`) and `ControlsConfig` if needed.
 - [ ] Update and print the cheat sheets in `CONTROLS.md`.
 
@@ -169,7 +167,7 @@ Follow `AUTO_GUIDE.md`, "Measuring a pose". Measure against **tile seams** (ever
 - [ ] Start positions, our launch spot, LOADING ZONE approach and park, the GARDEN line and
       our reset corner, into `configurations/FieldConfig.java` (RED side only; BLUE is turned
       for you).
-- [ ] BioBuzz Auto in INIT shows **no PATH WARNING**, and the Dashboard field draws the paths
+- [ ] TrialBot Auto in INIT shows **no PATH WARNING**, and the Dashboard field draws the paths
       where you expect.
 
 **Done when:** every place in `FieldConfig` is measured, not guessed.
@@ -178,11 +176,11 @@ Follow `AUTO_GUIDE.md`, "Measuring a pose". Measure against **tile seams** (ever
 
 `AUTO_GUIDE.md`, "Testing safely".
 
-- [ ] **On blocks:** BioBuzz Auto. The Step line goes through every step; the Dashboard
+- [ ] **On blocks:** TrialBot Auto. The Step line goes through every step; the Dashboard
       robot follows the path.
 - [ ] **On the floor, slowly:** lower `maxPathSpeed` in `pedro/Constants.java`, run Auto, then
       put it back. The match log has no `TIMEOUT` lines.
-- [ ] Right after Auto, BioBuzz TeleOp says **"Pose from auto ... S2 ready"**. Driver A drives
+- [ ] Right after Auto, TrialBot TeleOp says **"Pose from auto ... S2 ready"**. Driver A drives
       to the launch spot, B to the LOADING ZONE; moving a stick takes over at once.
 - [ ] Without Auto: in the reset corner, hold **D-pad left** 1 s (long buzz), then A and B work.
 

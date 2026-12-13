@@ -35,7 +35,7 @@ On the Driver Station: the **TeleOp** list (or **Autonomous** list) → pick an 
 
 | Group | OpModes |
 | --- | --- |
-| BioBuzz | BioBuzz TeleOp, BioBuzz Auto (the match OpModes) |
+| TrialBot | TrialBot TeleOp, TrialBot Auto (the match OpModes) |
 | Tests | Test: Drive, Test: Parts, Test: Intake, Feeder, Launcher, Camera, Launch, Robot Check, Log Viewer |
 | Field Checks | Field Check 01 ... 13 |
 
@@ -55,7 +55,7 @@ box: see `DEBUGGING.md`, "Run tests from FTC Dashboard".
 
 On the Driver Station: ⋮ → Configure Robot. Every device name must match
 `configurations/HardwareNames.java` exactly (the hub and port are in the comment next to each
-name). BioBuzz TeleOp and Auto need every device in that file.
+name). TrialBot TeleOp and Auto need every device in that file.
 
 ---
 

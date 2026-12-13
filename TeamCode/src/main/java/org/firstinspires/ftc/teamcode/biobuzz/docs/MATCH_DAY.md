@@ -37,7 +37,7 @@ changing any tuning.
    - [ ] Every connector seated (drive motors, Expansion Hub RS-485 cable, cameras, the 3 servos: windmill and both intake side wheels)
    - [ ] `AutoConfig.START`, `START_DELAY_S` agreed with our partner and set
    - [ ] Nothing loose; bumpers on with the right alliance colour
-3. At the field, in **INIT** of BioBuzz Auto: pick the alliance (D-pad left/right), read the
+3. At the field, in **INIT** of TrialBot Auto: pick the alliance (D-pad left/right), read the
    plan on screen, no PATH WARNING. **Place the robot exactly on its start position.**
    Hands off during INIT.
 4. After Auto, in TeleOp INIT: check the alliance, "Pose from auto: ... S2 ready".

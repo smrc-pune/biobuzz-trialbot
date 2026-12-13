@@ -27,10 +27,9 @@ import com.qualcomm.robotcore.hardware.DcMotorSimple;
  * Controller configuration, so this file is also the wiring sheet. The code itself
  * does not care which hub a device is on: names work across both hubs.
  *
- * WHERE THE NAMES COME FROM: our robot is the goBILDA StarterBot with mecanum wheels,
- * so we use goBILDA's names (docs/DESIGN-REVIEW.md, section 14, H4). Then goBILDA's own
- * example TeleOp runs on our configuration too: a quick hardware check. Only
- * "pinpoint" and "hiveCamera" are ours (the kit has no odometry and no camera).
+ * WHERE THE NAMES COME FROM: TODO(TrialBot): the names, hubs, ports and directions below
+ * are still the BioBuzz robot's. Replace each with the TrialBot's, from its Driver Station
+ * configuration, so this file is the TrialBot's wiring sheet (TRIALBOT.md).
  *
  * CONTINUOUS SERVOS: the windmill and the two intake side wheels are goBILDA dual-mode
  * servos set to CONTINUOUS mode (with the goBILDA servo programmer). In the Robot
@@ -64,7 +63,7 @@ public class HardwareNames {
     public static final String MOTOR_DRIVE_LEFT_BACK = "leftback";       // Control Hub, motor port 1
     public static final String MOTOR_DRIVE_RIGHT_BACK = "rightback";     // Control Hub, motor port 3
 
-    // Left side reversed, as in goBILDA's example. Pedro reads these (pedro/Constants.java), and so
+    // Left side reversed. Pedro reads these (pedro/Constants.java), and so
     // does Robot Check: change a direction here, nowhere else.
     public static final boolean MOTOR_DRIVE_LEFT_FRONT_REVERSED = true;
     public static final boolean MOTOR_DRIVE_RIGHT_FRONT_REVERSED = false;
@@ -73,7 +72,6 @@ public class HardwareNames {
 
     // ==================== ODOMETRY ====================
     // The goBILDA Pinpoint computer with 2 odometry pods: tells Pedro where the robot is.
-    // Not in the StarterBot kit: added by the team (DESIGN-REVIEW section 14, H3).
     public static final String PINPOINT = "pinpoint";                    // Control Hub, I2C bus 1
 
     // ==================== MECHANISMS ====================
@@ -85,7 +83,7 @@ public class HardwareNames {
     public static final boolean MOTOR_INTAKE_REVERSED = true;
 
     // Intake side wheels: two continuous servos at the front corners that pull balls to
-    // the middle. They turn opposite ways, so one is reversed (as in goBILDA's example).
+    // the middle. They turn opposite ways, so one is reversed.
     public static final String SERVO_INTAKE_LEFT = "FLservo";    // Expansion Hub, servo port 1
     public static final boolean SERVO_INTAKE_LEFT_REVERSED = true;
     public static final String SERVO_INTAKE_RIGHT = "FRservo";  // Expansion Hub, servo port 0
@@ -96,8 +94,8 @@ public class HardwareNames {
     public static final boolean MOTOR_LAUNCHER_REVERSED = false;
 
     // Feeder: the 4-paddle windmill that pushes balls from the hopper into the flywheel.
-    // A continuous servo. goBILDA's example reverses it, but on our robot that turned it
-    // backwards (checked 2026-12-07), so ours is NOT reversed.
+    // A continuous servo. NOT reversed on the BioBuzz robot (checked 2026-12-07);
+    // TODO(TrialBot): check the direction on the TrialBot.
     public static final String SERVO_FEEDER = "windmillservo";         // Expansion Hub, servo port 2
     public static final boolean SERVO_FEEDER_REVERSED = false;
 

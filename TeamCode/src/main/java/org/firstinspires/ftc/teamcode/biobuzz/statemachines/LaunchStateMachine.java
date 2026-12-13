@@ -24,7 +24,7 @@ import org.firstinspires.ftc.teamcode.biobuzz.mechanisms.Launcher;
  *    +------------------+          (or a HIVE TIP)         |
  *    +--------------- fed FEED_TOTAL_MS in total ----------+
  *
- * The feeder is a windmill (goBILDA StarterBot). It turns nonstop while the flywheel is at
+ * The feeder is a windmill. It turns nonstop while the flywheel is at
  * least LauncherConfig.MIN_FEED_RPM. Each ball slows the flywheel a little; if it drops
  * below MIN_FEED_RPM, the windmill stops (SPINNING_UP) until the flywheel is back up to
  * speed. When the windmill has turned for FEED_TOTAL_MS in total, the hopper is empty.

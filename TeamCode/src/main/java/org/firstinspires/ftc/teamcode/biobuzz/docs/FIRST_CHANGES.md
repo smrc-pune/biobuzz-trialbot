@@ -23,7 +23,7 @@ runs. It changes at once, but is lost when the app restarts. That is why you typ
 2. Change `boolean spinUp = operator.isYPressed();` to `boolean spinUp = operator.isXPressed();`.
 3. Update the three cheat sheets: the comment at the top of the same file,
    `TelemetryConfig.GAMEPAD2_HELP`, and `docs/CONTROLS.md`.
-4. Check: BioBuzz TeleOp, gamepad 2 X → the header says "launcher spinning".
+4. Check: TrialBot TeleOp, gamepad 2 X → the header says "launcher spinning".
 
 ## Exercise 3 – add a telemetry line
 
@@ -33,7 +33,7 @@ runs. It changes at once, but is lost when the app restarts. That is why you typ
 2. Add a line: `t.addData("Tips so far", MatchInfo.getTipCount());`
    and add `import org.firstinspires.ftc.teamcode.biobuzz.helpers.MatchInfo;` at the top
    (Android Studio offers it: Alt+Enter on the red word).
-3. Check: BioBuzz TeleOp, gamepad 2 left bumper → the number goes up.
+3. Check: TrialBot TeleOp, gamepad 2 left bumper → the number goes up.
 4. Turn the intake's lines off with `TelemetryConfig.INTAKE = false`: your line disappears too.
 
 ## Exercise 4 – add a state with a timeout
@@ -74,7 +74,7 @@ runs. It changes at once, but is lost when the app restarts. That is why you typ
        }
        break;
    ```
-6. Check: run BioBuzz Auto with the robot on blocks (wheels off the floor). The Step line shows
+6. Check: run TrialBot Auto with the robot on blocks (wheels off the floor). The Step line shows
    SETTLE for 1 s. Update the step table in `LLD.md`, section 9.2.
 
 ---

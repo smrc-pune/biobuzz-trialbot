@@ -17,7 +17,7 @@ import org.firstinspires.ftc.teamcode.biobuzz.helpers.MatchInfo;
  *
  * WHEN TO USE: the robot drives strangely (strafe or turn backwards, field-centric
  * points the wrong way). Check the pose numbers here first. To test the S2 assist
- * buttons, use BioBuzz TeleOp: they need Robot.
+ * buttons, use TrialBot TeleOp: they need Robot.
  *
  * CONTROLS (gamepad 1):   left stick = move   right stick X = turn
  *                         Y = "facing away from drivers now"   X = switch field / robot-centric

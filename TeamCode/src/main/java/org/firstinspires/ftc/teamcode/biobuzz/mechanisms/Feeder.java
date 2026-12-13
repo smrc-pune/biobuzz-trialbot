@@ -16,7 +16,7 @@ import org.firstinspires.ftc.teamcode.biobuzz.helpers.MatchLogger;
  * Feeder.java  -  the WINDMILL that pushes balls from the hopper into the flywheel.  ROLE: mechanism
  * PATTERN: Adapter + Template Method.
  *
- * THE HARDWARE (goBILDA StarterBot): a 4-paddle windmill turned by a CONTINUOUS servo.
+ * THE HARDWARE: a 4-paddle windmill turned by a CONTINUOUS servo.
  * While it turns, each paddle pushes the next ball into the flywheel. When it stops, the
  * paddles keep the balls back.
  *
