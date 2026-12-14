@@ -25,9 +25,10 @@ import com.acmerobotics.dashboard.config.Config;
  *   - MIN_FEED_RPM is 300 below it (4200). Not 100 below: "up to speed" already means within
  *     SPEED_TOLERANCE_RPM (100) of LAUNCH_RPM, so the lift would drop at every small dip.
  *   - 28 ticks per turn for both shooter motors, the same as the old code.
- *   - The PIDF numbers (40 / 0 / 0 / 12.5) are still the BioBuzz robot's. The old code did
- *     NOT set its own PIDF (that line was switched off), so its motors used the SDK's
- *     built-in numbers.
+ *   - PIDF 9 / 0 / 0 / 12: P and F from the old TrialBot code, which wrote down
+ *     9 / 0.8 / 0.2 / 12 but never used it (that line was switched off, so its motors ran on
+ *     the SDK's built-in numbers). I and D are 0, as usual for a flywheel. Not tuned yet:
+ *     tune F first, then P, with "Test: Flywheel Speed" (docs/TUNING.md).
  *
  * Live edits in FTC Dashboard are LOST when the app restarts; type good values back in here.
  */
@@ -35,10 +36,10 @@ import com.acmerobotics.dashboard.config.Config;
 public class LauncherConfig {
     // ---- The flywheel motors (both use the same numbers) ----
     public static double TICKS_PER_REV = 28;      // encoder ticks per flywheel turn (bare motor: 28; old TrialBot code: 28)
-    public static double SPEED_P = 40;            // velocity control (PIDF) inside each motor controller. TODO(TrialBot): tune
+    public static double SPEED_P = 9;             // velocity control (PIDF) inside each motor controller. TODO(TrialBot): tune
     public static double SPEED_I = 0;
     public static double SPEED_D = 0;
-    public static double SPEED_F = 12.5;
+    public static double SPEED_F = 12;
     public static double IDLE_RPM = 0;            // speed between launches (0 = stopped)
     public static double SPEED_TOLERANCE_RPM = 100;   // "up to speed" when the average is this close to the target
 
