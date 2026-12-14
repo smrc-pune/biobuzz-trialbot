@@ -22,7 +22,8 @@ import com.acmerobotics.dashboard.config.Config;
  *   - LAUNCH_RPM 4500 comes from the old TrialBot code. It had NO fixed launch speed: the
  *     driver changed it in steps of 60 RPM, from 0 up to 4500. So 4500 is the TOP of that
  *     range, not a tuned speed. If the balls fly too far, lower it.
- *   - MIN_FEED_RPM is 100 below it (4400).
+ *   - MIN_FEED_RPM is 300 below it (4200). Not 100 below: "up to speed" already means within
+ *     SPEED_TOLERANCE_RPM (100) of LAUNCH_RPM, so the lift would drop at every small dip.
  *   - 28 ticks per turn for both shooter motors, the same as the old code.
  *   - The PIDF numbers (40 / 0 / 0 / 12.5) are still the BioBuzz robot's. The old code did
  *     NOT set its own PIDF (that line was switched off), so its motors used the SDK's
@@ -43,8 +44,8 @@ public class LauncherConfig {
 
     // ---- The launch speed (see above) ----
     public static double LAUNCH_RPM = 4500;           // the ONE launch speed, tuned from our launch spot (old code's top speed)
-    public static double MIN_FEED_RPM = 4400;         // the lift is up only while the flywheels are at least this fast.
-                                                      // Change it with LAUNCH_RPM: about 100 below it
+    public static double MIN_FEED_RPM = 4200;         // the lift is up only while the flywheels are at least this fast.
+                                                      // Change it with LAUNCH_RPM: about 300 below it
 
     // ---- Launching (LaunchStateMachine) ----
     public static double SPIN_UP_TIMEOUT_MS = 2500;   // give up if the flywheels are not up to speed by then

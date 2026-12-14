@@ -139,7 +139,7 @@ file and commit them** (`TUNING.md`, "Mechanism tuning").
       balls into the flywheels; let go: DOWN). No servo may push into a hard stop.
 - [ ] **Test: Flywheel Speed**: `LauncherConfig.SPEED_F`, then `SPEED_P`; check `TICKS_PER_REV`.
 - [ ] **Test: Launch Sequence** (needs step 6), robot on our launch spot facing the CELL:
-      `LauncherConfig.LAUNCH_RPM` (and `MIN_FEED_RPM`, about 100 below it), then `FEED_TOTAL_MS`.
+      `LauncherConfig.LAUNCH_RPM` (and `MIN_FEED_RPM`, about 300 below it), then `FEED_TOTAL_MS`.
 - [ ] A new mechanism that is not in the code yet? Follow `HOW_TO_ADD_A_MECHANISM.md`.
 
 **Done when:** 4 balls go into the CELL from the launch spot.
