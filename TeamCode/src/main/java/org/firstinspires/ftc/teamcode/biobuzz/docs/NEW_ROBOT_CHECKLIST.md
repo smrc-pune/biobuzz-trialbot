@@ -137,7 +137,9 @@ file and commit them** (`TUNING.md`, "Mechanism tuning").
 - [ ] **Test: Intake**: `IntakeConfig.COLLECT_POWER`, `REVERSE_POWER`.
 - [ ] **Test: Feeder**: `FeederConfig` lift positions (hold A: the lift goes UP and pushes the
       balls into the flywheels; let go: DOWN). No servo may push into a hard stop.
-- [ ] **Test: Flywheel Speed**: `LauncherConfig.SPEED_F`, then `SPEED_P`; check `TICKS_PER_REV`.
+- [ ] **Tuning: Flywheel PIDF**: X measures both flywheels and shows `LauncherConfig.SPEED_F`, `SPEED_P`,
+      `SPEED_I`; type them in, then check with **Test: Flywheel Speed**; check `TICKS_PER_REV`
+      (`PIDF_TUNING.md`).
 - [ ] **Test: Launch Sequence** (needs step 6), robot on our launch spot facing the CELL:
       `LauncherConfig.LAUNCH_RPM` (and `MIN_FEED_RPM`, about 300 below it), then `FEED_TOTAL_MS`.
 - [ ] A new mechanism that is not in the code yet? Follow `HOW_TO_ADD_A_MECHANISM.md`.

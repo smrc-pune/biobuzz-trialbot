@@ -28,7 +28,8 @@ import com.acmerobotics.dashboard.config.Config;
  *   - PIDF 9 / 0 / 0 / 12: P and F from the old TrialBot code, which wrote down
  *     9 / 0.8 / 0.2 / 12 but never used it (that line was switched off, so its motors ran on
  *     the SDK's built-in numbers). I and D are 0, as usual for a flywheel. Not tuned yet:
- *     tune F first, then P, with "Test: Flywheel Speed" (docs/TUNING.md).
+ *     measure with "Tuning: Flywheel PIDF", then check with "Test: Flywheel Speed"
+ *     (docs/PIDF_TUNING.md).
  *
  * Live edits in FTC Dashboard are LOST when the app restarts; type good values back in here.
  */

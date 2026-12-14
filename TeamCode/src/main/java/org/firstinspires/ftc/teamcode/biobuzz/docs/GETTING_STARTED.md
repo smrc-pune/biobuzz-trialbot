@@ -37,6 +37,7 @@ On the Driver Station: the **TeleOp** list (or **Autonomous** list) → pick an 
 | --- | --- |
 | TrialBot | TrialBot TeleOp, TrialBot Auto (the match OpModes) |
 | Tests | TrialBot Test: Drive, Test: Parts, Test: Intake, Feeder, Flywheel Speed, Camera, Launch Sequence, TrialBot Robot Check, TrialBot Log Viewer |
+| Tuning | TrialBot Tuning: Flywheel PIDF (once, on a new robot: `PIDF_TUNING.md`) |
 | Field Checks | TrialBot Field Check 01 ... 13 |
 
 In this repository **every OpMode name starts with `TrialBot`**. The guides give the name

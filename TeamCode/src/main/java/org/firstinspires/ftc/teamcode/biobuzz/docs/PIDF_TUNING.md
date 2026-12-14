@@ -4,12 +4,17 @@ This guide tunes the four numbers that make the flywheel hold its speed: `SPEED_
 `SPEED_D` and `SPEED_F` in `configurations/LauncherConfig.java`. Do it once on a new robot,
 and again after a change to the flywheel (motor, gearing, wheel, weight).
 
+> **TrialBot:** it has **two flywheels** (`LShooter` and `RShooter`). `Launcher` gives both the
+> same speed and the same PIDF numbers, and "RPM" is the average of the two. The guides give the
+> OpMode names without the `TrialBot` prefix: "Test: Flywheel Speed" is **TrialBot Test: Flywheel
+> Speed** on the Driver Station.
+
 > **Not for the drive.** The drive's PIDF numbers are tuned with our Pedro tuning kit
 > (`TUNING.md`, "Drive tuning"). This guide is only for the flywheel.
 
 ## How it works
 
-The flywheel motor runs in `RUN_USING_ENCODER` mode. `Launcher` sends it a target speed
+Each flywheel motor runs in `RUN_USING_ENCODER` mode. `Launcher` sends it a target speed
 (`setVelocity`) and the four PIDF numbers (`setVelocityPIDFCoefficients`). The **motor
 controller in the hub** then holds the speed by itself, many times faster than our loop.
 
@@ -20,9 +25,9 @@ controller in the hub** then holds the speed by itself, many times faster than o
 | `SPEED_I` | Slowly removes an error that stays | Keep it at 0.1 × P |
 | `SPEED_D` | Damps fast changes | Leave at 0 |
 
-**Our starting numbers** (`LauncherConfig`): P 1.30, I 0.13, D 0, F 13.00. They come from REV's
-formulas: F = 32767 ÷ top ticks per second, P = 0.1 × F, I = 0.1 × P, D = 0
-([REV PIDF tuning guide](https://docs.revrobotics.com/first-global/fgc-pid)).
+**Our starting numbers** (`LauncherConfig`): P 9, I 0, D 0, F 12, from the old TrialBot code
+(not tuned). REV's formulas give tuned ones: F = 32767 ÷ top ticks per second, P = 0.1 × F,
+I = 0.1 × P, D = 0 ([REV PIDF tuning guide](https://docs.revrobotics.com/first-global/fgc-pid)).
 
 `Launcher.update()` sends new numbers as soon as they change in the Dashboard, so you tune
 **live, while the flywheel spins**.
@@ -31,7 +36,7 @@ formulas: F = 32767 ÷ top ticks per second, P = 0.1 × F, I = 0.1 × P, D = 0
 
 | Way | OpMode | When |
 | --- | --- | --- |
-| [Manual tuning](#manual-tuning-test-flywheel) | **Test: Flywheel** (`testing/LauncherTest.java`) | You want to see each number's effect, or adjust P after the OpMode |
+| [Manual tuning](#manual-tuning-test-flywheel-speed) | **Test: Flywheel Speed** (`testing/LauncherTest.java`) | You want to see each number's effect, or adjust P after the OpMode |
 | [Tuning with the OpMode](#tuning-with-the-opmode-tuning-flywheel-pidf) | **Tuning: Flywheel PIDF** (`testing/FlywheelPidfTuning.java`) | The quick way: it measures the top speed and works out F, P and I for you |
 
 ## Before you start
@@ -44,9 +49,9 @@ formulas: F = 32767 ÷ top ticks per second, P = 0.1 × F, I = 0.1 × P, D = 0
 - Optional: set `TelemetryConfig.DETAILS = true`. The "Launcher PIDF" line then shows the numbers
   the motor controller really uses.
 
-## Manual tuning (Test: Flywheel)
+## Manual tuning (Test: Flywheel Speed)
 
-Deploy, run **Test: Flywheel** (`testing/LauncherTest.java`).
+Deploy, run **Test: Flywheel Speed** (`testing/LauncherTest.java`).
 Gamepad 1: **A** = spin up to `LAUNCH_RPM`, **Y** = idle speed, **B** = stop.
 
 ### Step 0: check `TICKS_PER_REV`
@@ -94,24 +99,28 @@ after Step 2, raise F a little. That is simpler than raising I.
 ## Tuning with the OpMode (Tuning: Flywheel PIDF)
 
 **Tuning: Flywheel PIDF** does Step 1 and the start of Step 2 of the manual tuning for you. It
-drives the flywheel motor directly at full power, with no speed control, and keeps the highest
-speed it sees. Gamepad 1: **X** = full power and measure, **B** = stop.
+drives **both** flywheel motors directly at full power, with no speed control, and keeps the
+highest speed each one reaches. The numbers come from the **slower** side: both motors get the
+same PIDF, so neither is asked for more than it can do. Gamepad 1: **X** = full power and
+measure, **B** = stop.
 
 1. Run **Tuning: Flywheel PIDF**. Press **X**.
 2. Wait until **Top speed** stops rising (about 3 s), then press **B**.
-3. Check `TICKS_PER_REV`: the top RPM shown should be about what the motor can do. About double
+3. Check `TICKS_PER_REV`: the top RPM shown should be about what the motors can do. About double
    or half → fix `TICKS_PER_REV` (manual Step 0). The PIDF numbers do not depend on it.
-4. The telemetry shows `SPEED_F`, `SPEED_P`, `SPEED_I` and `SPEED_D`, worked out with REV's
-   formulas. Example: top speed 2520 ticks/s → F 13.00, P 1.30, I 0.13, D 0.
-5. Type them into `LauncherConfig` in the Dashboard's Configuration box. Each measurement is
+4. Check the two sides: **Top speed** shows left and right, and should be close. A **CHECK** line
+   means they are more than 5% apart: look at that side's motor, belt and encoder cable first.
+5. The telemetry shows `SPEED_F`, `SPEED_P`, `SPEED_I` and `SPEED_D`, worked out with REV's
+   formulas from the slower side. Example: slower side 2520 ticks/s → F 13.00, P 1.30, I 0.13, D 0.
+6. Type them into `LauncherConfig` in the Dashboard's Configuration box. Each measurement is
    also saved (see "The tuning log" below), so nothing is lost if you stop too soon.
-6. Stop it, run **Test: Flywheel** and press **A**. **Good:** the RPM levels off close to
+7. Stop it, run **Test: Flywheel Speed** and press **A**. **Good:** the RPM levels off close to
    `LAUNCH_RPM` and reaches it within about 1 s. Too slow → raise P as in manual Step 2 (from
    point 2).
 
 ### The tuning log
 
-Each measurement adds one row to **`/sdcard/FIRST/data/biobuzz-tuning/pidf_tuning.csv`** on the
+Each measurement adds one row to **`/sdcard/FIRST/data/biobuzz-tuning/trialbot_pidf_tuning.csv`** on the
 Control Hub (the telemetry says "Log: written to ..."). Copy it like a match log (`MATCH_LOGS.md`):
 `adb pull /sdcard/FIRST/data/biobuzz-tuning/`, or Android Studio's Device Explorer.
 
@@ -119,18 +128,20 @@ Control Hub (the telemetry says "Log: written to ..."). Copy it like a match log
 | --- | --- |
 | `date` | when it was measured |
 | `battery_v`, `battery_min_v` | battery before full power, and the lowest at full power |
-| `motor`, `ticks_per_rev` | the motor (`HardwareNames`) and `LauncherConfig.TICKS_PER_REV` |
-| `top_ticks_per_s`, `top_rpm` | the top speed |
-| `speed_p`, `speed_i`, `speed_d`, `speed_f` | the numbers it showed |
+| `motor_left`, `motor_right`, `ticks_per_rev` | the two motors (`HardwareNames`) and `LauncherConfig.TICKS_PER_REV` |
+| `top_ticks_per_s_left`, `top_ticks_per_s_right`, `top_rpm_left`, `top_rpm_right` | each side's top speed |
+| `speed_p`, `speed_i`, `speed_d`, `speed_f` | the numbers it showed (from the slower side) |
 
 Use it to compare: the same motor should give about the same top speed at the same battery
-voltage. A top speed that keeps dropping → a worn motor, or more friction in the flywheel.
+voltage. A top speed that keeps dropping → a worn motor, or more friction in that flywheel.
+(BioBuzz writes `pidf_tuning.csv`, with one motor column; the TrialBot's file has its own name
+because its columns differ.)
 The file is kept apart from the match logs, so Log Viewer does not show it and it is never
 deleted.
 
 ## Step 3: check with balls
 
-An empty flywheel is not enough. Run **Test: Launch state machine** (`testing/LaunchTest.java`)
+An empty flywheel is not enough. Run **Test: Launch Sequence** (`testing/LaunchTest.java`)
 and watch the graph as each ball goes through:
 
 | You see | Do |
@@ -154,6 +165,6 @@ Then tune the launch speed itself: `TUNING.md`, "Start here", row 5.
 | --- | --- |
 | The "Launcher PIDF" line does not show your numbers | Press B, then A again. Still wrong: check you changed the numbers under `LauncherConfig` in the Dashboard |
 | RPM is 0 while the wheel spins | Encoder cable not plugged into the same port as the motor |
-| RPM reads negative or the wheel spins backwards | `HardwareNames` direction for the launcher motor (**Test: Parts**) |
+| RPM reads negative or the wheel spins backwards | `HardwareNames` direction for that launcher motor (**Test: Parts**) |
 | Two flywheel motors show different RPMs | Check the motors, belts and encoders before changing numbers: the same PIDF goes to both |
 | Good at home, short at an event | Battery. Tune F at the voltage you have in matches |

@@ -71,7 +71,7 @@ teamcode/biobuzz/
     LaunchStateMachine.java      Feeder + Launcher + Drive (where we are); the HIVE from MatchInfo
   teleop/BioBuzzTeleOp.java
   auto/BioBuzzAuto.java
-  testing/   DriveTest, IntakeTest, FeederTest, LauncherTest, HiveCameraTest, ObjectCameraTest,
+  testing/   DriveTest, IntakeTest, FeederTest, LauncherTest, FlywheelPidfTuning, HiveCameraTest, ObjectCameraTest,
              LaunchTest, PartsTest, RobotCheck, LogViewer
   fieldchecks/  FieldCheck01_Hardware ... FieldCheck13_Summary
   helpers/   StateTimer, StateLog, GamepadInput, AllianceColor, MatchInfo, PoseMemory, MatchClock,
@@ -656,6 +656,7 @@ Park-by guard: `if (robot.clock.secondsSinceStart() > AutoConfig.PARK_BY_S && st
 | --- | --- | --- |
 | `Test: Drive` | `new Drive(hardwareMap)` | sticks, Y, X, A/B assists (pose set to the field centre at start) |
 | `Test: Intake`, `Test: Feeder`, `Test: Flywheel Speed` | that mechanism only | one button per verb; telemetry shows every question's answer |
+| `Tuning: Flywheel PIDF` | nothing: both launcher motors straight from `hardwareMap` (`HardwareNames` names and directions), one-time use | X = both at full power, `RUN_WITHOUT_ENCODER`, records each side's top ticks/s and shows REV's numbers from the slower side (F = 32767 ÷ top ticks/s, P = 0.1 F, I = 0.1 P, D = 0) to type into `LauncherConfig`; a CHECK line if the sides differ by more than 5%; B = stop. Each measurement adds a row to `/sdcard/FIRST/data/biobuzz-tuning/trialbot_pidf_tuning.csv` (own folder: `LogSummary` reads every file in `biobuzz-logs`) |
 | `Test: HIVE Camera` | `HiveCamera` | gamepad 1 D-pad left/right = alliance, B = flip the upward CELL. State and fps, tags seen, range and bearing, the robot under the CELL and on the field (`FieldPaths.fieldPoseFromUpCell`), other CELL, picture age, "not calibrated". `stop()` closes the webcam |
 | `Test: Object Camera` | `ObjectCamera` | no buttons. Each colour seen (red NECTAR, blue NECTAR, POLLEN), with its offset |
 | `Test: Launch Sequence` | `Robot` | start / cancel, shows state and history |
