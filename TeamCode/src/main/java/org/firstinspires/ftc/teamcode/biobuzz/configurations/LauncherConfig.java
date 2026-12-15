@@ -37,10 +37,10 @@ import com.acmerobotics.dashboard.config.Config;
 public class LauncherConfig {
     // ---- The flywheel motors (both use the same numbers) ----
     public static double TICKS_PER_REV = 28;      // encoder ticks per flywheel turn (bare motor: 28; old TrialBot code: 28)
-    public static double SPEED_P = 9;             // velocity control (PIDF) inside each motor controller. TODO(TrialBot): tune
-    public static double SPEED_I = 0;
+    public static double SPEED_P = 1.3;             // velocity control (PIDF) inside each motor controller. TODO(TrialBot): tune
+    public static double SPEED_I = 0.13;
     public static double SPEED_D = 0;
-    public static double SPEED_F = 12;
+    public static double SPEED_F = 13;
     public static double IDLE_RPM = 0;            // speed between launches (0 = stopped)
     public static double SPEED_TOLERANCE_RPM = 100;   // "up to speed" when the average is this close to the target
 
