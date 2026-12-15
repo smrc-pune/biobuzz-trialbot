@@ -66,10 +66,11 @@ Each run is saved in the match log (`/sdcard/FIRST/data/biobuzz-logs/..._Launche
 as one `SPIN_UP` event, for example:
 
 ```
-EVENT,12.4,SPIN_UP:run=2 end=done p=5.00 i=0.13 d=0.00 f=13.00 target=4500 from_rpm=0 time_s=1.62 left_s=1.58 right_s=1.66 max_rpm=4560 max_left=4570 max_right=4550 overshoot=60 battery_v=12.9
+EVENT,12.4,SPIN_UP:run=2 end=done p=5.000 i=0.1300 d=0.000 f=13.000 target=4500 from_rpm=0 time_s=1.62 left_s=1.58 right_s=1.66 max_rpm=4560 max_left=4570 max_right=4550 overshoot=60 battery_v=12.9 min_battery_v=9.8
 ```
 
-`time_s=-1.00` means the target was never reached (`end=` says what stopped the run). The DATA
+`min_battery_v` is the lowest battery voltage during the run: it drops a lot while both motors
+speed up from stopped. `time_s=-1.00` means the target was never reached (`end=` says what stopped the run). The DATA
 rows have both sides' RPM 20 times a second, so the whole curve can be graphed later.
 
 ### Step 0: check `TICKS_PER_REV`

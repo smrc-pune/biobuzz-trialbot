@@ -58,6 +58,7 @@ public class LauncherTest extends OpMode {
     private double maxRpm = 0;          // the fastest average RPM in this run
     private double maxLeft = 0;
     private double maxRight = 0;
+    private double minVolts = 0;        // the lowest battery voltage in this run (it drops while the motors speed up)
 
     @Override
     public void init() {
@@ -118,6 +119,7 @@ public class LauncherTest extends OpMode {
         runNumber++;
         startRpm = launcher.getRpm();
         startVolts = battery.getVoltage();
+        minVolts = startVolts;
         secondsBoth = -1;
         secondsLeft = -1;
         secondsRight = -1;
@@ -143,6 +145,7 @@ public class LauncherTest extends OpMode {
         maxRpm = Math.max(maxRpm, launcher.getRpm());
         maxLeft = Math.max(maxLeft, launcher.getRpmLeft());
         maxRight = Math.max(maxRight, launcher.getRpmRight());
+        minVolts = Math.min(minVolts, battery.getVoltage());
 
         boolean settled = secondsBoth >= 0 && seconds >= secondsBoth + SETTLE_SECONDS;
         if (settled) {
@@ -158,12 +161,12 @@ public class LauncherTest extends OpMode {
         timing = false;
         double target = launcher.getTargetRpm();
         MatchLogger.event("SPIN_UP", String.format(
-                "run=%d end=%s p=%.2f i=%.2f d=%.2f f=%.2f target=%.0f from_rpm=%.0f"
+                "run=%d end=%s p=%.3f i=%.4f d=%.3f f=%.3f target=%.0f from_rpm=%.0f"
                         + " time_s=%.2f left_s=%.2f right_s=%.2f"
-                        + " max_rpm=%.0f max_left=%.0f max_right=%.0f overshoot=%.0f battery_v=%.1f",
+                        + " max_rpm=%.0f max_left=%.0f max_right=%.0f overshoot=%.0f battery_v=%.1f min_battery_v=%.1f",
                 runNumber, how, LauncherConfig.SPEED_P, LauncherConfig.SPEED_I, LauncherConfig.SPEED_D,
                 LauncherConfig.SPEED_F, target, startRpm, secondsBoth, secondsLeft, secondsRight,
-                maxRpm, maxLeft, maxRight, maxRpm - target, startVolts));
+                maxRpm, maxLeft, maxRight, maxRpm - target, startVolts, minVolts));
     }
 
     /** One DATA row: both sides' RPM, the target, the PIDF and the battery. */
