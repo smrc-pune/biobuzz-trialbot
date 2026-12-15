@@ -54,6 +54,12 @@ I = 0.1 × P, D = 0 ([REV PIDF tuning guide](https://docs.revrobotics.com/first-
 Deploy, run **Test: Flywheel Speed** (`testing/LauncherTest.java`).
 Gamepad 1: **A** = spin up to `LAUNCH_RPM`, **Y** = idle speed, **B** = stop.
 
+**Spin-up time:** press **B**, wait for the flywheels to stop, then press **A**. The telemetry
+shows how long they take to get within `SPEED_TOLERANCE_RPM` of `LAUNCH_RPM`: the average (what
+the launch waits for) and each side. Each time is also saved in the match log as a `SPIN_UP`
+event. Longer than `SPIN_UP_TIMEOUT_MS` → a real launch stops with LAUNCHER TIMEOUT. One side
+much slower than the other → check that side's motor, belt and encoder cable.
+
 ### Step 0: check `TICKS_PER_REV`
 
 Every speed is worked out from this number (28 for a goBILDA motor without a gearbox).
