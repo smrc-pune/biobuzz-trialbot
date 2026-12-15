@@ -54,11 +54,23 @@ I = 0.1 × P, D = 0 ([REV PIDF tuning guide](https://docs.revrobotics.com/first-
 Deploy, run **Test: Flywheel Speed** (`testing/LauncherTest.java`).
 Gamepad 1: **A** = spin up to `LAUNCH_RPM`, **Y** = idle speed, **B** = stop.
 
-**Spin-up time:** press **B**, wait for the flywheels to stop, then press **A**. The telemetry
-shows how long they take to get within `SPEED_TOLERANCE_RPM` of `LAUNCH_RPM`: the average (what
-the launch waits for) and each side. Each time is also saved in the match log as a `SPIN_UP`
-event. Longer than `SPIN_UP_TIMEOUT_MS` → a real launch stops with LAUNCHER TIMEOUT. One side
-much slower than the other → check that side's motor, belt and encoder cable.
+**Spin-up time and top RPM:** press **B**, wait for the flywheels to stop, then press **A**. The
+telemetry shows how long they take to get within `SPEED_TOLERANCE_RPM` of `LAUNCH_RPM`: the
+average (what the launch waits for) and each side. It keeps watching for 2 s more and shows the
+**Top RPM** (average and each side) and how far above the target it went: the overshoot.
+Longer than `SPIN_UP_TIMEOUT_MS` → a real launch stops with LAUNCHER TIMEOUT. One side much
+slower than the other → check that side's motor, belt and encoder cable. Overshoot of more than
+about 100 RPM → P is too high.
+
+Each run is saved in the match log (`/sdcard/FIRST/data/biobuzz-logs/..._LauncherTest_...csv`)
+as one `SPIN_UP` event, for example:
+
+```
+EVENT,12.4,SPIN_UP:run=2 end=done p=5.00 i=0.13 d=0.00 f=13.00 target=4500 from_rpm=0 time_s=1.62 left_s=1.58 right_s=1.66 max_rpm=4560 max_left=4570 max_right=4550 overshoot=60 battery_v=12.9
+```
+
+`time_s=-1.00` means the target was never reached (`end=` says what stopped the run). The DATA
+rows have both sides' RPM 20 times a second, so the whole curve can be graphed later.
 
 ### Step 0: check `TICKS_PER_REV`
 
