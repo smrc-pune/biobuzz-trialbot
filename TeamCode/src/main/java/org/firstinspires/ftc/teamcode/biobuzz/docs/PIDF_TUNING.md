@@ -25,8 +25,11 @@ controller in the hub** then holds the speed by itself, many times faster than o
 | `SPEED_I` | Slowly removes an error that stays | Keep it at 0.1 × P |
 | `SPEED_D` | Damps fast changes | Leave at 0 |
 
-**Our starting numbers** (`LauncherConfig`): P 9, I 0, D 0, F 12, from the old TrialBot code
-(not tuned). REV's formulas give tuned ones: F = 32767 ÷ top ticks per second, P = 0.1 × F,
+**Our tuned numbers** (`LauncherConfig`, 2026-12-15): **P 30, I 0, D 0, F 13**. F came from
+"Tuning: Flywheel PIDF"; P from "Test: Flywheel Speed" (P 10: 3.4 s from stopped, P 20: 2.8 s,
+P 30: 2.7 s and steady, P 40: no faster, a little wobbly). Any I made the flywheels overshoot to
+4700-5000 and stay too fast, so I is 0. About 2.7 s from stopped is the most these motors can do,
+so `IDLE_RPM` is 3500 and `SPIN_UP_TIMEOUT_MS` 3500. REV's formulas give tuned ones: F = 32767 ÷ top ticks per second, P = 0.1 × F,
 I = 0.1 × P, D = 0 ([REV PIDF tuning guide](https://docs.revrobotics.com/first-global/fgc-pid)).
 
 `Launcher.update()` sends new numbers as soon as they change in the Dashboard, so you tune
