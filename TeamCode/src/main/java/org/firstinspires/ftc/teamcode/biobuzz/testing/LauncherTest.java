@@ -21,7 +21,7 @@ import org.firstinspires.ftc.teamcode.biobuzz.mechanisms.Launcher;
  * CONTROLS (gamepad 1):   A = spin up to LAUNCH_RPM    Y = idle speed    B = stop
  * Change LAUNCH_RPM, IDLE_RPM, TICKS_PER_REV or the PIDF in the Dashboard while it spins:
  * the Launcher uses the new numbers at once.
- * STEP BY STEP: docs/PIDF_TUNING.md. First get SPEED_F, P and I from "Tuning: Flywheel PIDF".
+ * STEP BY STEP: docs/PIDF_TUNING.md. First get SPEED_F, a starting P and the full-power time from "Tuning: Flywheel PIDF".
  * WHAT TO WATCH: RPM should reach the target within about a second and stay there
  * ("READY"). Open the Dashboard's Graph view: launcher_rpm and launcher_target_rpm.
  * SPIN-UP TIME: start from stopped (B), then press A. "Spin-up time" counts how long the flywheels
